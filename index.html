@@ -129,6 +129,7 @@
     .eyebrow { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
     h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; font-weight: 400; letter-spacing: -.5px; }
     .lede { color: var(--muted); max-width: 62ch; margin-top: 14px; }
+    #connect .lede { max-width: none; }
     .head { margin-bottom: clamp(28px, 4vw, 48px); }
 
     /* ===== About ===== */
@@ -145,8 +146,6 @@
     .quick a:hover { background: var(--sc-high); }
     .about-text p + p { margin-top: 16px; }
     .about-text p { color: var(--muted); }
-    .about-text p { text-align: justify; }
-    @media (max-width: 640px) { .about-text p { text-align: left; } }
     .about-text p:first-child { color: var(--ink); }
     /* ===== Path ===== */
     .flow { display: flex; align-items: stretch; margin-bottom: clamp(32px, 5vw, 52px); }
