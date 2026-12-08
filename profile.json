@@ -6,11 +6,11 @@
     "email": "nagarjunrajen@gmail.com",
     "url": "https://nagarjunr.github.io/",
     "location": {
-      "city": "Chicago area",
+      "city": "Chicago Area",
       "region": "Illinois",
       "countryCode": "US"
     },
-    "summary": "Cloud and technology solutions professional with 15 years of experience across software applications, embedded systems, IoT, and cloud architecture. Focused on practical GenAI, technical leadership, and clear decisions for delivery teams.",
+    "summary": "Technology solutions architect with 15 years of experience, from chip design and embedded software to automotive application software, IoT, cloud, and applied AI. Focused on practical GenAI, technical leadership, and clear decisions for delivery teams.",
     "profiles": [
       {
         "network": "LinkedIn",
@@ -30,7 +30,8 @@
         "name": "Silicon to Systems"
       }
     ],
-    "image": "https://nagarjunr.github.io/assets/nagarjun-rajendran.png"
+    "image": "https://nagarjunr.github.io/assets/nagarjun-rajendran.png",
+    "headline": "Technology Solutions Architecture in IoT, Cloud and Applied AI"
   },
   "work": [
     {
@@ -235,10 +236,28 @@
     "Applied AI: scalability, trust, and monitoring"
   ],
   "meta": {
-    "lastModified": "2026-11-22",
+    "lastModified": "2026-12-08",
     "profileType": "Public professional profile"
   },
   "publications": [
+    {
+      "name": "MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration",
+      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
+      "url": "https://github.com/nagarjunr/mcp-industrial-iot-codeocean",
+      "summary": "Design principles for connecting AI agents to industrial IoT platforms through MCP servers."
+    },
+    {
+      "name": "Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation",
+      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
+      "url": "https://github.com/nagarjunr/mcp-authz-codeocean",
+      "summary": "Fully offline, locally rooted authorization for AI agents on industrial MCP servers."
+    },
+    {
+      "name": "Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control",
+      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
+      "url": "https://github.com/nagarjunr/actuator-mcp-authz-codeocean",
+      "summary": "A non-learned safety envelope and offline authorization for MCP servers that control industrial relays."
+    },
     {
       "name": "Silicon to Systems",
       "publisher": "Nagarjun Rajendran",
@@ -250,6 +269,68 @@
       "publisher": "Medium",
       "url": "https://medium.com/@nagarjunr/internet-of-things-101-an-end-to-end-iot-journey-6d8ea5cfe13c",
       "summary": "A hands-on learning project connecting a Raspberry Pi and GrovePi with Django, MongoDB, and Azure, from collecting data to a web application. Published in 2020."
+    }
+  ],
+  "openSource": [
+    {
+      "name": "eclipse-ditto-mcp-server",
+      "url": "https://pypi.org/project/eclipse-ditto-mcp-server/",
+      "description": "Eclipse Ditto digital twins, including Bosch IoT Things and other Ditto-based deployments.",
+      "type": "MCP server on PyPI, listed on the official MCP Registry as io.github.nagarjunr"
+    },
+    {
+      "name": "mqtt5-mcp-server",
+      "url": "https://pypi.org/project/mqtt5-mcp-server/",
+      "description": "MQTT 5.0 with any broker.",
+      "type": "MCP server on PyPI, listed on the official MCP Registry as io.github.nagarjunr"
+    },
+    {
+      "name": "aws-iot-core-mcp-server",
+      "url": "https://pypi.org/project/aws-iot-core-mcp-server/",
+      "description": "AWS IoT Core: device registry, shadows, jobs, rules, and messaging.",
+      "type": "MCP server on PyPI, listed on the official MCP Registry as io.github.nagarjunr"
+    },
+    {
+      "name": "azure-iot-hub-mcp-server",
+      "url": "https://pypi.org/project/azure-iot-hub-mcp-server/",
+      "description": "Azure IoT Hub: device registry, twins, direct methods, jobs, and messaging.",
+      "type": "MCP server on PyPI, listed on the official MCP Registry as io.github.nagarjunr"
+    },
+    {
+      "name": "sparkplug-b-mcp-server",
+      "url": "https://pypi.org/project/sparkplug-b-mcp-server/",
+      "description": "Sparkplug B for industrial and SCADA data over MQTT.",
+      "type": "MCP server on PyPI, listed on the official MCP Registry as io.github.nagarjunr"
+    },
+    {
+      "name": "iot-mcp-servers",
+      "url": "https://github.com/nagarjunr/iot-mcp-servers",
+      "description": "MCP servers for AWS IoT Core, Azure IoT Hub, Eclipse Ditto, MQTT and Sparkplug B.",
+      "type": "GitHub repository"
+    },
+    {
+      "name": "ai-agent-skills",
+      "url": "https://github.com/nagarjunr/ai-agent-skills",
+      "description": "Skills for Claude Code and other agents: PDF compression, link extraction, draft review, deep research.",
+      "type": "GitHub repository"
+    },
+    {
+      "name": "macos-s3-ui",
+      "url": "https://github.com/nagarjunr/macos-s3-ui",
+      "description": "Web-based file browser for S3-compatible object storage.",
+      "type": "GitHub repository"
+    },
+    {
+      "name": "developers-guide",
+      "url": "https://github.com/nagarjunr/developers-guide",
+      "description": "Programming, DevOps, Cloud and GenAI concepts, written as a working reference.",
+      "type": "GitHub repository"
+    },
+    {
+      "name": "automation-scripts",
+      "url": "https://github.com/nagarjunr/automation-scripts",
+      "description": "Useful day-to-day automation scripts.",
+      "type": "GitHub repository"
     }
   ]
 }

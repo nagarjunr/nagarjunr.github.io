@@ -1,14 +1,15 @@
 NAGARJUN RAJENDRAN
 Preferred name: Nagarjun
 Cloud and Technology Solutions Manager, Expert
-Chicago area, Illinois, United States
+Technology Solutions Architecture in IoT, Cloud and Applied AI
+Chicago Area, Illinois, United States
 nagarjunrajen@gmail.com
 https://www.linkedin.com/in/nagarjunr/
 https://github.com/nagarjunr
 https://nagarjunr.github.io/
 
 PROFESSIONAL SUMMARY
-Cloud and technology solutions professional with 15 years of experience across software applications, embedded systems, IoT, and cloud architecture. Focused on practical GenAI, technical leadership, and clear decisions for delivery teams.
+Technology solutions architect with 15 years of experience, from chip design and embedded software to automotive application software, IoT, cloud, and applied AI. Focused on practical GenAI, technical leadership, and clear decisions for delivery teams.
 
 CORE SKILLS
 IoT solution architecture; Cloud solution architecture; Amazon Web Services (AWS); Microsoft Azure; Generative AI (GenAI); System design; Integration architecture; Technical product ownership; Technical leadership; Embedded systems; Python; C and C++; Infrastructure as code; Customer discovery
@@ -100,6 +101,27 @@ Built embedded software in C and C++ for automotive control interfaces, includin
 3D printer firmware. From documentation to over-the-air updates.
 Embedded software engineer / Pirate3D, 2014 to 2015
 Held system-level responsibility for the printer microcontroller firmware. I documented the open-source base, designed a hardware abstraction API in C, added reliable controller-to-CPU communication, and built the over-the-air firmware update mechanism.
+
+PAPERS AND OPEN SOURCE
+
+Papers (Code Ocean reproducibility capsules, code on GitHub)
+- MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration: https://github.com/nagarjunr/mcp-industrial-iot-codeocean
+- Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation: https://github.com/nagarjunr/mcp-authz-codeocean
+- Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control: https://github.com/nagarjunr/actuator-mcp-authz-codeocean
+
+MCP servers on PyPI (also on the official MCP Registry as io.github.nagarjunr)
+- eclipse-ditto-mcp-server: https://pypi.org/project/eclipse-ditto-mcp-server/
+- mqtt5-mcp-server: https://pypi.org/project/mqtt5-mcp-server/
+- aws-iot-core-mcp-server: https://pypi.org/project/aws-iot-core-mcp-server/
+- azure-iot-hub-mcp-server: https://pypi.org/project/azure-iot-hub-mcp-server/
+- sparkplug-b-mcp-server: https://pypi.org/project/sparkplug-b-mcp-server/
+
+Repositories
+- iot-mcp-servers: https://github.com/nagarjunr/iot-mcp-servers
+- ai-agent-skills: https://github.com/nagarjunr/ai-agent-skills
+- macos-s3-ui: https://github.com/nagarjunr/macos-s3-ui
+- developers-guide: https://github.com/nagarjunr/developers-guide
+- automation-scripts: https://github.com/nagarjunr/automation-scripts
 
 WRITING
 Silicon to Systems, a blog on edge AI, cloud architecture, and the engineering behind systems that scale: https://nagarjun.beehiiv.com/

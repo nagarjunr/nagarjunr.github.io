@@ -247,21 +247,6 @@
     .newsletter-more > .mono, .newsletter-more > .topics-note { grid-column: 1 / -1; }
     @media (max-width: 860px) { .blog-grid { grid-template-columns: 1fr; } .newsletter-more { grid-template-columns: 1fr; } }
 
-    /* ===== Connect ===== */
-    .connect-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
-    form.contact { display: grid; gap: 18px; border: 1px solid var(--line); background: var(--sc-low); border-radius: var(--r-md); padding: clamp(20px, 3vw, 32px); }
-    form.contact h3 { font-size: 20px; font-weight: 400; }
-    .field { display: grid; gap: 6px; }
-    .field label { font-size: 13.5px; color: var(--muted); }
-    .field input, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--sc-highest); border: 0; border-bottom: 2px solid var(--outline); border-radius: var(--r-xs) var(--r-xs) 0 0; padding: 12px 14px; width: 100%; }
-    .field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--accent); }
-    .field textarea { min-height: 130px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .form-note { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-    .form-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .form-actions .button { border-width: 1px; }
-    @media (max-width: 860px) { .connect-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
 
     /* ===== Footer ===== */
     footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
@@ -272,7 +257,7 @@
 
     @media (max-width: 860px) { .about-top { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-    @media print { .site-header, .chat, .actions, .theme-toggle, form.contact { display: none !important; } section { padding-block: 24px; } }
+    @media print { .site-header, .chat, .actions, .theme-toggle { display: none !important; } section { padding-block: 24px; } }
 
     .ask-log { flex: 1; min-height: 0; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
     .ask-msg { max-width: 88%; padding: 12px 15px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -504,22 +489,12 @@
     <!-- 6. Connect -->
     <section id="connect" aria-labelledby="connect-title">
       <div class="wrap">
-        <div class="connect-grid">
-          <div class="head">
-            <p class="eyebrow">Connect</p>
-            <h2 id="connect-title">Let’s Talk</h2>
-            <p class="lede">I’m open to general conversations, technical interviews, and podcast conversations. I’m also open to architecture consulting, mentoring, and study and career guidance.</p>
-          </div>
-          <form class="contact" id="contact-form" action="mailto:nagarjunrajen@gmail.com" method="post" enctype="text/plain">
-            <h3>Send a Message</h3>
-            <div class="form-row">
-              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
-              <div class="field"><label for="c-email">Your Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-            </div>
-            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
-            <div class="form-actions"><button class="button" type="submit">Send Message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button><p class="form-note" id="c-note">Opens your email app with the message filled in.</p></div>
-          </form>
+        <div class="head">
+          <p class="eyebrow">Connect</p>
+          <h2 id="connect-title">Let’s Talk</h2>
+          <p class="lede">I’m open to general conversations, technical interviews, and podcast conversations. I’m also open to architecture consulting, mentoring, and study and career guidance.</p>
         </div>
+        <a class="button" href="mailto:nagarjunrajen@gmail.com">nagarjunrajen@gmail.com <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-forward"/></svg></a>
       </div>
     </section>
   </main>
@@ -573,16 +548,6 @@
         tiles.forEach((el) => reveal.observe(el));
       } else { tiles.forEach((el) => el.classList.add('in')); }
 
-      // Contact form: compose an email in the visitor's mail app
-      const form = document.getElementById('contact-form');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const d = new FormData(form);
-        const subject = 'Message from ' + d.get('name') + ' via nagarjunr.github.io';
-        const body = d.get('message') + '\n\n' + d.get('name') + '\n' + d.get('email');
-        window.location.href = 'mailto:nagarjunrajen@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        document.getElementById('c-note').textContent = 'If nothing opened, email nagarjunrajen@gmail.com directly.';
-      });
 
     })();
   </script>

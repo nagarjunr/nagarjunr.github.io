@@ -1,13 +1,29 @@
 # Nagarjun Rajendran
 
-> Public professional profile. IoT Cloud Solutions Architecture, practical GenAI, and technical leadership.
+> Public professional profile. Technology Solutions Architecture in IoT, Cloud and Applied AI, with practical GenAI and technical leadership.
 
 ## Profile
 
-- [Personal website](https://nagarjunr.github.io/): career overview, selected projects, education, skills, and writing.
-- [Structured profile](https://nagarjunr.github.io/profile.json): the public career information as JSON, with ISO dates and explicit project stages.
+- [Personal website](https://nagarjunr.github.io/): career path from chip design to applied AI, projects, papers, notes, and writing.
+- [Structured profile](https://nagarjunr.github.io/profile.json): the public career information as JSON, with ISO dates, projects, papers, and open source work.
 - [Text profile](https://nagarjunr.github.io/assets/nagarjun-rajendran-profile.txt): a plain-text professional summary with standard resume headings.
-- [PDF profile](https://nagarjunr.github.io/assets/nagarjun-rajendran-profile.pdf): the two-page downloadable professional profile.
+- [PDF profile](https://nagarjunr.github.io/assets/nagarjun-rajendran-profile.pdf): the downloadable professional profile.
+
+## Projects and Papers
+
+- [MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration](https://github.com/nagarjunr/mcp-industrial-iot-codeocean): Design principles for connecting AI agents to industrial IoT platforms through MCP servers. Code on GitHub.
+- [Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation](https://github.com/nagarjunr/mcp-authz-codeocean): Fully offline, locally rooted authorization for AI agents on industrial MCP servers. Code on GitHub.
+- [Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control](https://github.com/nagarjunr/actuator-mcp-authz-codeocean): A non-learned safety envelope and offline authorization for MCP servers that control industrial relays. Code on GitHub.
+- [eclipse-ditto-mcp-server](https://pypi.org/project/eclipse-ditto-mcp-server/): Eclipse Ditto digital twins, including Bosch IoT Things and other Ditto-based deployments. MCP server on PyPI.
+- [mqtt5-mcp-server](https://pypi.org/project/mqtt5-mcp-server/): MQTT 5.0 with any broker. MCP server on PyPI.
+- [aws-iot-core-mcp-server](https://pypi.org/project/aws-iot-core-mcp-server/): AWS IoT Core: device registry, shadows, jobs, rules, and messaging. MCP server on PyPI.
+- [azure-iot-hub-mcp-server](https://pypi.org/project/azure-iot-hub-mcp-server/): Azure IoT Hub: device registry, twins, direct methods, jobs, and messaging. MCP server on PyPI.
+- [sparkplug-b-mcp-server](https://pypi.org/project/sparkplug-b-mcp-server/): Sparkplug B for industrial and SCADA data over MQTT. MCP server on PyPI.
+- [iot-mcp-servers](https://github.com/nagarjunr/iot-mcp-servers): MCP servers for AWS IoT Core, Azure IoT Hub, Eclipse Ditto, MQTT and Sparkplug B.
+- [ai-agent-skills](https://github.com/nagarjunr/ai-agent-skills): Skills for Claude Code and other agents: PDF compression, link extraction, draft review, deep research.
+- [macos-s3-ui](https://github.com/nagarjunr/macos-s3-ui): Web-based file browser for S3-compatible object storage.
+- [developers-guide](https://github.com/nagarjunr/developers-guide): Programming, DevOps, Cloud and GenAI concepts, written as a working reference.
+- [automation-scripts](https://github.com/nagarjunr/automation-scripts): Useful day-to-day automation scripts.
 
 ## Blog
 
