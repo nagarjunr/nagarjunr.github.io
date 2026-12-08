@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/silicon-to-systems-icon.png">
   <link rel="preload" href="assets/fonts/ArbutusSlab-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="alternate" type="application/json" href="profile.json" title="Machine-readable professional profile">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable site summary">
   <link rel="canonical" href="https://nagarjunr.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nagarjun | Connected systems. Clear thinking.">
@@ -139,8 +140,13 @@
     .about-lead { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.55; margin-top: 22px; }
     .about-lead strong { font-weight: 400; color: var(--accent); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 22px; }
+    .quick a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: var(--r-sm); text-decoration: none; font-size: 15px; color: var(--accent); }
+    .quick a:hover { background: var(--sc-high); }
     .about-text p + p { margin-top: 16px; }
     .about-text p { color: var(--muted); }
+    .about-text p { text-align: justify; }
+    @media (max-width: 640px) { .about-text p { text-align: left; } }
     .about-text p:first-child { color: var(--ink); }
     /* ===== Path ===== */
     .flow { display: flex; align-items: stretch; margin-bottom: clamp(32px, 5vw, 52px); }
@@ -153,28 +159,37 @@
     .flow svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .flow strong { font-weight: 400; font-size: 16px; margin-top: 6px; }
     .flow small { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-    .arc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
-    .arc li { position: relative; border-top: 2px solid var(--line); padding-top: 18px; }
-    .arc li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--outline); }
-    .arc li.now { border-top-color: var(--accent); }
-    .arc li.now::before { background: var(--accent); border-color: var(--accent); }
-    .arc .when { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .arc h3 { font-size: 18px; line-height: 1.35; font-weight: 400; margin: 6px 0 4px; }
-    .arc .where { font-size: 14px; color: var(--accent); line-height: 1.4; }
-    .arc p:last-child { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
-    .also { margin-top: clamp(28px, 4vw, 44px); color: var(--muted); font-size: 14.5px; max-width: 70ch; }
-    @media (max-width: 1000px) { .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 760px) {
       .flow { flex-direction: column; }
       .flow li + li { margin-left: 0; margin-top: 30px; }
       .flow li + li::before { right: auto; left: 50%; top: auto; bottom: 100%; width: 0; height: 30px; border-top: 0; border-left: 2px solid var(--outline); }
       .flow li + li::after { right: auto; left: calc(50% - 5px); top: auto; bottom: calc(100% - 1px); border: 5px solid transparent; border-top: 7px solid var(--outline); border-bottom: 0; transform: translateY(100%); }
     }
+    .arc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 20px; align-items: start; }
+    .arc li { position: relative; border-top: 2px solid var(--line); padding-top: 18px; }
+    .arc li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--outline); transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
+    .arc li:hover::before, .arc li:has(details[open])::before { background: var(--accent); border-color: var(--accent); }
+    .arc li.now { border-top-color: var(--accent); }
+    .arc li.now::before { background: var(--accent); border-color: var(--accent); }
+    .arc summary { list-style: none; cursor: pointer; display: block; padding-right: 22px; position: relative; border-radius: var(--r-xs); }
+    .arc summary::-webkit-details-marker { display: none; }
+    .arc summary::after { content: '+'; position: absolute; right: 0; top: 0; font-size: 20px; line-height: 1; color: var(--muted); }
+    .arc details[open] summary::after { content: '\2212'; color: var(--accent); }
+    .arc summary:hover h3 { color: var(--accent); }
+    .arc .kind { display: block; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .arc h3 { font-size: 18px; line-height: 1.35; font-weight: 400; margin: 6px 0 4px; }
+    .arc .where { display: block; font-size: 14px; color: var(--accent); line-height: 1.4; }
+    .arc .line { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
+    .js .arc li { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); transition-delay: calc(var(--i) * 70ms); }
+    .js .arc li.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .arc li { opacity: 1; transform: none; } }
+    @media (max-width: 1179px) { .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .about-top { grid-template-columns: 1fr; }
       .arc { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
-      .arc li { border-top: 0; padding: 0 0 28px 24px; }
+      .arc li { border-top: 0; padding: 0 0 26px 24px; }
       .arc li::before { top: 4px; left: -8px; }
+      .arc li.now { border-top-color: transparent; }
     }
 
     /* ===== Open source and papers ===== */
@@ -186,6 +201,13 @@
     .card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
     .card .meta { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 16px; }
     .chip { align-self: flex-start; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--r-xs); padding: 2px 8px; }
+    .papers a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .papers a:last-child { border-bottom: 1px solid var(--line); }
+    .papers a:hover h3 { color: var(--accent); }
+    .papers h3 { font-size: 19px; line-height: 1.4; font-weight: 400; }
+    .papers p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 6px; max-width: 70ch; }
+    .papers .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13.5px; color: var(--accent); text-align: right; padding-top: 4px; }
+    @media (max-width: 640px) { .papers a { grid-template-columns: 1fr; } .papers .meta { align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; } }
     .repo-block { margin-top: clamp(36px, 5vw, 56px); }
     .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); column-gap: 40px; }
     .repos a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
@@ -227,12 +249,6 @@
 
     /* ===== Connect ===== */
     .connect-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
-    .links a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
-    .links li:last-child a { border-bottom: 1px solid var(--line); }
-    .links a:hover { color: var(--accent); }
-    .links small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
-    .links .icon { color: var(--muted); }
-    .links a:hover .icon { color: var(--accent); }
     form.contact { display: grid; gap: 18px; border: 1px solid var(--line); background: var(--sc-low); border-radius: var(--r-md); padding: clamp(20px, 3vw, 32px); }
     form.contact h3 { font-size: 20px; font-weight: 400; }
     .field { display: grid; gap: 6px; }
@@ -338,7 +354,7 @@
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!-- Material Symbols Outlined, Apache License 2.0, https://fonts.google.com/icons --><symbol id="i-arrow-outward" viewBox="0 -960 960 960"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></symbol><symbol id="i-arrow-forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-arrow-down" viewBox="0 -960 960 960"><path d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"/></symbol><symbol id="i-arrow-up" viewBox="0 -960 960 960"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol><symbol id="i-menu" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></symbol><symbol id="i-light-mode" viewBox="0 -960 960 960"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></symbol><symbol id="i-dark-mode" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></symbol><symbol id="i-location" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></symbol><symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></symbol><symbol id="i-chat" viewBox="0 -960 960 960"><path d="M80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></symbol><symbol id="i-send" viewBox="0 -960 960 960"><path d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z"/></symbol></svg>
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#about">Skip to Content</a>
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Nagarjun, back to top">Nagarjun<i>.</i></a>
@@ -347,7 +363,7 @@
           <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#path">Path</a></li>
-            <li><a href="#open-source">Open source</a></li>
+            <li><a href="#open-source">Projects</a></li>
             <li><a href="#notes">Notes</a></li>
             <li><a href="#blog">Blog</a></li>
             <li><a href="#connect">Connect</a></li>
@@ -365,18 +381,19 @@
       <div class="wrap">
         <div class="about-top">
           <div>
-            <div class="identity"><img src="assets/nagarjun-rajendran.png" width="84" height="84" alt="Nagarjun Rajendran" decoding="async"><p>Lead Architect, Bosch Digital<br>Chicago area, United States</p></div>
+            <div class="identity"><img src="assets/nagarjun-rajendran.png" width="84" height="84" alt="Nagarjun Rajendran" decoding="async"><p>Lead Architect, Bosch Digital<br>Chicago Area, United States</p></div>
             <h1 id="about-title">Nagarjun Rajendran</h1>
-            <p class="about-lead">My core is <strong>Technology Solutions Architecture in IoT, Cloud and Applied AI.</strong> Fifteen years, from chip design to production AI systems.</p>
+            <p class="about-lead">My core is <strong>Technology Solutions Architecture in IoT, Cloud and Applied AI.</strong> Over fifteen years I have moved up the stack, from chip design to embedded software, IoT, and cloud, and now to production AI systems.</p>
             <div class="actions">
-              <a class="button" href="#path">See the path <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></a>
-              <a class="button ghost" href="assets/nagarjun-rajendran-profile.pdf" download="nagarjun-rajendran-profile.pdf">Download profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+              <a class="button" href="#path">See My Journey <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></a>
+              <a class="button ghost" href="assets/nagarjun-rajendran-profile.pdf" download="nagarjun-rajendran-profile.pdf">Download Profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
             </div>
+            <p class="quick"><a href="https://github.com/nagarjunr" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a><a href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer">Newsletter <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a><a href="mailto:nagarjunrajen@gmail.com">Email <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-forward"/></svg></a></p>
           </div>
           <div class="about-text">
-            <p>I work with customers and teams to understand technical choices and build a path forward. At Robert Bosch LLC in Illinois I am a Cloud and Technology Solutions Manager, Expert, covering IoT and cloud architecture, GenAI use cases, customer education, and proofs of concept.</p>
-            <p>I care about the questions behind a solution. What problem matters? What happens when something fails? Can the people who own it understand how it works?</p>
-            <p>I see technical leadership as creating clarity, supporting experts, and helping others make sound decisions. Right now I am focused on applied AI that has to work in production: scalability, trust, and monitoring.</p>
+            <p>I work with customers and teams to understand their technical choices and agree on a way forward. At Robert Bosch LLC in Illinois I am a Cloud and Technology Solutions Manager, Expert. My work covers IoT and cloud architecture, GenAI use cases, customer education, technology consultation, and proofs of concept.</p>
+            <p>I care about the questions behind a solution. What problem matters? What happens when something fails? Can the people who own it understand how it works? I prefer clear explanations, visible tradeoffs, and ideas tested against real constraints.</p>
+            <p>Two habits shape how I work. I listen closely, which helps me uncover patterns and connect the dots in complex situations. I plan carefully and in detail, which brings useful insights to the surface and supports data-driven decisions.</p>
           </div>
         </div>
       </div>
@@ -386,28 +403,29 @@
     <section id="path" aria-labelledby="path-title">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Experience and education</p>
+          <p class="eyebrow">Experience and Education</p>
           <h2 id="path-title">The Path So Far</h2>
-          <p class="lede">One thread: understand the system, connect the parts. From silicon up to applied AI.</p>
+          <p class="lede">The thread through all of it is the same: understand the system, then connect the parts. It runs from silicon up to applied AI.</p>
         </div>
         <ol class="flow" aria-label="Layers I have worked on, from silicon to applied AI">
-            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><strong>Silicon</strong><small>chip design, microelectronics</small></li>
-            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><rect x="7" y="9" width="5" height="6"/><path d="M15 9h3M15 12h3M15 15h3"/></svg></span><strong>Embedded Software</strong><small>firmware, automotive</small></li>
-            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="2"/><path d="M8 9a5.5 5.5 0 0 0 0 8M16 9a5.5 5.5 0 0 1 0 8M5 6a9.5 9.5 0 0 0 0 14M19 6a9.5 9.5 0 0 1 0 14"/></svg></span><strong>IoT</strong><small>connected devices</small></li>
-            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><strong>Cloud</strong><small>platforms, governance</small></li>
-            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2.5"/><circle cx="12" cy="12" r="1.5"/><path d="M8 7l3 4M8 17l3-4M13.5 12h2"/></svg></span><strong>Applied AI</strong><small>production GenAI</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><strong>Silicon</strong><small>Chip Design, Microelectronics</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><rect x="7" y="9" width="5" height="6"/><path d="M15 9h3M15 12h3M15 15h3"/></svg></span><strong>Embedded Software</strong><small>Firmware, Automotive</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="2"/><path d="M8 9a5.5 5.5 0 0 0 0 8M16 9a5.5 5.5 0 0 1 0 8M5 6a9.5 9.5 0 0 0 0 14M19 6a9.5 9.5 0 0 1 0 14"/></svg></span><strong>IoT</strong><small>Connected Devices</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><strong>Cloud</strong><small>Platforms, Governance</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2.5"/><circle cx="12" cy="12" r="1.5"/><path d="M8 7l3 4M8 17l3-4M13.5 12h2"/></svg></span><strong>Applied AI</strong><small>Production GenAI</small></li>
         </ol>
         <ol class="arc" aria-label="Education and career in order">
-          <li><p class="when">2007 to 2011 · Education</p><h3>Bachelor’s, Electronics and Communication</h3><p class="where">Anna University, India</p><p>The electronics foundation: analog and digital circuits, signals and systems, communication, microprocessors, and programming. It built the hardware-to-software mindset I still use.</p></li>
-          <li><p class="when">2012 to 2013 · Education</p><h3>Master’s, Microelectronics</h3><p class="where">National University of Singapore</p><p>MSc in Electrical and Computer Engineering: the quantum principles behind silicon transistors, and how chips are designed and manufactured, from digital IC design to VLSI.</p></li>
-          <li><p class="when">Jul to Dec 2013 · Internship</p><h3>IC Design Intern</h3><p class="where">Broadcom, Singapore</p><p>Automated integrated circuit verification: regression tests, workflow scripts, and engineering reports.</p></li>
-          <li><p class="when">2014 to 2015</p><h3>Embedded Software</h3><p class="where">Pirate3D, Singapore</p><p>Owned the 3D printer firmware at system level: a hardware abstraction API in C, reliable controller-to-CPU communication, and an over-the-air update mechanism.</p></li>
-          <li><p class="when">2015 to 2017</p><h3>Automotive Application Software</h3><p class="where">Continental Automotive, Singapore</p><p>C and C++ for LED control and touch-sensing modules. Introduced Google Test and Python test automation, cutting one test run from five hours to 20 minutes.</p></li>
-          <li><p class="when">2017 to 2022</p><h3>IoT Solutions Architecture</h3><p class="where">Robert Bosch South East Asia</p><p>End-to-end IoT and cloud design. Guided around 20 engineers on a logistics platform, architected an Azure IoT platform for 100K+ e-scooters, and co-founded AquaEasy.</p></li>
-          <li><p class="when">2023 to now</p><h3>Cloud Solutions Architecture</h3><p class="where">Robert Bosch LLC, Illinois</p><p>Azure platform governance (policies, access, tagging), cloud strategy input, and technical product ownership of a regional five-person solutions team.</p></li>
-          <li class="now"><p class="when">Now</p><h3>Applied AI</h3><p class="where">Production-grade GenAI</p><p>Technical lead on a GenAI prototype for manufacturing launches. Writing on production agent systems, and the digital twin on this site.</p></li>
+          <li style="--i:0"><details><summary><span class="kind">Education</span><h3>Bachelor’s, Electronics and Communication</h3><span class="where">Anna University</span></summary><p class="line">Circuits, signals, communication, and programming.</p></details></li>
+          <li style="--i:1"><details><summary><span class="kind">Education</span><h3>Master’s, Microelectronics</h3><span class="where">National University of Singapore</span></summary><p class="line">Quantum principles behind transistors, and how chips are designed and made.</p></details></li>
+          <li style="--i:2"><details><summary><span class="kind">Internship</span><h3>IC Design Intern</h3><span class="where">Broadcom</span></summary><p class="line">Automated chip verification and regression tests.</p></details></li>
+          <li style="--i:3"><details><summary><span class="kind">Role</span><h3>Embedded Software</h3><span class="where">Pirate3D</span></summary><p class="line">3D printer firmware with over-the-air updates.</p></details></li>
+          <li style="--i:4"><details><summary><span class="kind">Role</span><h3>Automotive Application Software</h3><span class="where">Continental Automotive</span></summary><p class="line">C and C++ control software and test automation.</p></details></li>
+          <li style="--i:0"><details><summary><span class="kind">Role</span><h3>IoT Solutions Architecture</h3><span class="where">Robert Bosch South East Asia</span></summary><p class="line">End-to-end IoT platforms. Co-founded AquaEasy.</p></details></li>
+          <li style="--i:1"><details><summary><span class="kind">Education</span><h3>Executive Education, Startup Acceleration</h3><span class="where">UC Berkeley, Haas School of Business</span></summary><p class="line">Executive education by distance learning.</p></details></li>
+          <li style="--i:2"><details><summary><span class="kind">Role</span><h3>Cloud Solutions Architecture</h3><span class="where">Robert Bosch LLC</span></summary><p class="line">Azure governance, cloud strategy, and product ownership.</p></details></li>
+          <li style="--i:3"><details><summary><span class="kind">Education</span><h3>Master’s, Management</h3><span class="where">University of Illinois Urbana-Champaign</span></summary><p class="line">Management master’s degree, in progress.</p></details></li>
+          <li class="now" style="--i:4"><details><summary><span class="kind">Now</span><h3>Applied AI</h3><span class="where">Production-Grade GenAI</span></summary><p class="line">GenAI for manufacturing and production agent systems.</p></details></li>
         </ol>
-        <p class="also">Also: Master’s in Management at the University of Illinois Urbana-Champaign (in progress), Startup Acceleration Group at UC Berkeley Haas (2017 to 2018), and a trainee role at Tata Consultancy Services (2011 to 2012).</p>
       </div>
     </section>
 
@@ -415,26 +433,37 @@
     <section id="open-source" aria-labelledby="os-title">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Open source and papers</p>
-          <h2 id="os-title">Work That Is Public</h2>
-          <p class="lede">Research on safe AI access to industrial systems, plus tools I use and share.</p>
+          <p class="eyebrow">Projects, Papers and Publications</p>
+          <h2 id="os-title">Built in Public</h2>
+          <p class="lede">Papers on connecting AI agents to industrial IoT, plus open source tools for IoT, AI agents, cloud storage, and everyday automation.</p>
         </div>
         <h3 class="sub">Papers</h3>
-        <div class="cards">
-          <a class="card" href="https://github.com/nagarjunr/mcp-industrial-iot-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration</h3><p>Design principles for connecting AI agents to industrial IoT platforms through MCP servers.</p><span class="meta"><span>Reproducibility code on GitHub</span><span>Related: iot-mcp-servers</span></span><span class="sr-only">Opens in a new tab</span></a>
-          <a class="card" href="https://github.com/nagarjunr/mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers</h3><p>Design, retrofit, and measured evaluation of fully offline, locally rooted authorization for agents.</p><span class="meta"><span>Reproducibility code on GitHub</span></span><span class="sr-only">Opens in a new tab</span></a>
-          <a class="card" href="https://github.com/nagarjunr/actuator-mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>Extending Offline MCP Authorization to Physical Actuation</h3><p>A non-learned safety envelope for industrial relay and digital I/O control.</p><span class="meta"><span>Reproducibility code on GitHub</span></span><span class="sr-only">Opens in a new tab</span></a>
+        <div class="papers">
+          <a href="https://github.com/nagarjunr/mcp-industrial-iot-codeocean" target="_blank" rel="noopener noreferrer"><div><h3>MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration</h3><p>Design principles for connecting AI agents to industrial IoT platforms through MCP servers.</p></div><span class="meta"><span>Reproducibility Code on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg></span><span>Related: iot-mcp-servers</span></span><span class="sr-only">Opens in a new tab</span></a>
+          <a href="https://github.com/nagarjunr/mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><div><h3>Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers</h3><p>Design, retrofit, and measured evaluation of fully offline, locally rooted authorization for agents.</p></div><span class="meta"><span>Reproducibility Code on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg></span></span><span class="sr-only">Opens in a new tab</span></a>
+          <a href="https://github.com/nagarjunr/actuator-mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><div><h3>Extending Offline MCP Authorization to Physical Actuation</h3><p>A non-learned safety envelope for industrial relay and digital I/O control.</p></div><span class="meta"><span>Reproducibility Code on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg></span></span><span class="sr-only">Opens in a new tab</span></a>
         </div>
         <div class="repo-block">
-          <h3 class="sub">Open source</h3>
+          <h3 class="sub">MCP Servers</h3>
+          <div class="repos">
+            <a href="https://pypi.org/project/eclipse-ditto-mcp-server/" target="_blank" rel="noopener noreferrer"><h3>eclipse-ditto-mcp-server</h3><span class="lang">PyPI</span><p>Eclipse Ditto digital twins, including Bosch IoT Things and other Ditto-based deployments. 48 tools.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://pypi.org/project/mqtt5-mcp-server/" target="_blank" rel="noopener noreferrer"><h3>mqtt5-mcp-server</h3><span class="lang">PyPI</span><p>MQTT 5.0 with any broker, such as Mosquitto, EMQX, HiveMQ or AWS IoT Core. 7 tools.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://pypi.org/project/aws-iot-core-mcp-server/" target="_blank" rel="noopener noreferrer"><h3>aws-iot-core-mcp-server</h3><span class="lang">PyPI</span><p>AWS IoT Core: device registry, shadows, jobs, rules, and messaging. 48 tools.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://pypi.org/project/azure-iot-hub-mcp-server/" target="_blank" rel="noopener noreferrer"><h3>azure-iot-hub-mcp-server</h3><span class="lang">PyPI</span><p>Azure IoT Hub: device registry, twins, direct methods, jobs, and messaging. 25 tools.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://pypi.org/project/sparkplug-b-mcp-server/" target="_blank" rel="noopener noreferrer"><h3>sparkplug-b-mcp-server</h3><span class="lang">PyPI</span><p>Sparkplug B for industrial and SCADA data over MQTT. 13 tools.</p><span class="sr-only">Opens in a new tab</span></a>
+          </div>
+          <a class="text-link more-link" href="https://registry.modelcontextprotocol.io/?q=io.github.nagarjunr" target="_blank" rel="noopener noreferrer">Also Listed on the Official MCP Registry <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a>
+        </div>
+        <div class="repo-block">
+          <h3 class="sub">Projects</h3>
           <div class="repos">
             <a href="https://github.com/nagarjunr/iot-mcp-servers" target="_blank" rel="noopener noreferrer"><h3>iot-mcp-servers</h3><span class="lang">Python</span><p>MCP servers for AWS IoT Core, Azure IoT Hub, Eclipse Ditto, MQTT and Sparkplug B. Read-first, with explicit writes.</p><span class="sr-only">Opens in a new tab</span></a>
             <a href="https://github.com/nagarjunr/ai-agent-skills" target="_blank" rel="noopener noreferrer"><h3>ai-agent-skills</h3><span class="lang">Python</span><p>Skills for Claude Code and other agents: PDF compression, link extraction, draft review, deep research.</p><span class="sr-only">Opens in a new tab</span></a>
             <a href="https://github.com/nagarjunr/macos-s3-ui" target="_blank" rel="noopener noreferrer"><h3>macos-s3-ui</h3><span class="lang">Python</span><p>Web-based file browser for S3-compatible object storage.</p><span class="sr-only">Opens in a new tab</span></a>
-            <a href="https://github.com/nagarjunr/developers-guide" target="_blank" rel="noopener noreferrer"><h3>developers-guide</h3><span class="lang">Docs</span><p>Programming, DevOps, cloud and GenAI concepts, written as a working reference.</p><span class="sr-only">Opens in a new tab</span></a>
-            <a href="https://github.com/nagarjunr/automation_scripts" target="_blank" rel="noopener noreferrer"><h3>automation_scripts</h3><span class="lang">Shell</span><p>Useful day-to-day automation scripts.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/developers-guide" target="_blank" rel="noopener noreferrer"><h3>developers-guide</h3><span class="lang">Docs</span><p>Programming, DevOps, Cloud and GenAI concepts, written as a working reference.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/automation-scripts" target="_blank" rel="noopener noreferrer"><h3>automation-scripts</h3><span class="lang">Shell</span><p>Useful day-to-day automation scripts.</p><span class="sr-only">Opens in a new tab</span></a>
           </div>
-          <a class="text-link more-link" href="https://github.com/nagarjunr?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a>
+          <a class="text-link more-link" href="https://github.com/nagarjunr?tab=repositories" target="_blank" rel="noopener noreferrer">All Repositories on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a>
         </div>
       </div>
     </section>
@@ -444,20 +473,20 @@
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">Notes</p>
-          <h2 id="notes-title">Short Notes on Decisions Behind the Diagrams</h2>
-          <p class="lede">Architecture, applied AI, and leadership. Two-minute reads, some first shared on LinkedIn.</p>
+          <h2 id="notes-title">Lessons From Experience</h2>
+          <p class="lede">Notes on Technology and Leadership.</p>
         </div>
         <div class="notes">
-          <a class="note" href="fieldnotes/connection.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="m-30 98 210-76 210 76-210 76zM-30 123l210-76 210 76-210 76zM-30 148l210-76 210 76-210 76z"/><path d="M-30 98v50m210 26v50M390 98v50"/></g><path d="m100 93 80-29 80 29v45l-80 29-80-29z" style="fill:var(--art-surface);stroke:var(--art-accent)"/><path d="m100 93 80 29 80-29m-80 29v45" fill="none" style="stroke:var(--art-accent)"/><path d="m137 80 43 15 43-15m-43 15v27" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="180" cy="95" r="5" fill="#009689"/><path d="M180 60V37m-5 5 5-5 5 5" fill="none" stroke="#009689"/><circle cx="78" cy="151" r="3" style="fill:var(--art-accent)"/><circle cx="283" cy="151" r="3" style="fill:var(--art-accent)"/></svg></span><span class="cat">Architecture in Practice</span><h3>Design for the day the connection fails.</h3><p>An IoT system reveals its architecture when the network stops cooperating.</p></a>
-          <a class="note" href="fieldnotes/ai-job.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="104" r="70"/><circle cx="180" cy="104" r="45"/><path d="M37 104h72m142 0h72M180 14v20m0 140v27"/><path d="m130 54 18 18m64 64 18 18m0-100-18 18m-64 64-18 18"/></g><rect x="151" y="75" width="58" height="58" rx="2" style="fill:var(--art-accent);stroke:var(--art-ink)"/><path d="M165 95h30m-30 9h21m-21 9h26" stroke-width="1.2" style="stroke:var(--art-on-accent)"/><rect x="53" y="93" width="22" height="22" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="296" cy="104" r="11" style="fill:var(--art-ink)"/><path d="m291 104 4 4 7-8" fill="none" stroke-width="1.2" style="stroke:var(--art-on-ink)"/><circle cx="180" cy="34" r="3" fill="#009689"/><circle cx="180" cy="174" r="3" fill="#009689"/></svg></span><span class="cat">Emerging Tech Reality</span><h3>Give AI a job before you give it a model.</h3><p>Start with the decision, the evidence, and what a useful answer would change.</p></a>
-          <a class="note" href="fieldnotes/clarity.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M65 160V72h230v88M123 160v-48h114v48M180 72v40"/><path d="M58 153l7 7 7-7m44 0 7 7 7-7m100 0 7 7 7-7m44 0 7 7 7-7"/></g><rect x="154" y="47" width="52" height="36" style="fill:var(--art-ink)"/><path d="M169 65h22m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g style="fill:var(--art-bg);stroke:var(--art-accent)"><circle cx="65" cy="171" r="11"/><circle cx="123" cy="171" r="11"/><circle cx="237" cy="171" r="11"/><circle cx="295" cy="171" r="11"/></g><circle cx="180" cy="112" r="5" fill="#009689"/><path d="M213 61h63m-5-5 5 5-5 5" fill="none" style="stroke:var(--art-accent)"/></svg></span><span class="cat">Technical Leadership</span><h3>Clarity is part of the architecture.</h3><p>A system needs clear ownership just as much as it needs clear interfaces.</p></a>
-          <a class="note" href="fieldnotes/team-cultures.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-opacity="1" style="stroke:var(--art-accent)"><circle cx="152" cy="96" r="44"/><circle cx="208" cy="96" r="44"/><circle cx="180" cy="142" r="44"/></g><circle cx="180" cy="112" r="9" style="fill:var(--art-ink)"/><path d="M175 112l4 4 6-8" fill="none" style="stroke:var(--art-on-ink)" stroke-width="1.4"/><circle cx="126" cy="84" r="3" fill="#009689"/><circle cx="234" cy="84" r="3" fill="#009689"/><circle cx="180" cy="168" r="3" fill="#009689"/></svg></span><span class="cat">Leadership learning</span><h3>Building effective team cultures.</h3><p>Psychological safety, autonomy, and a personal Leadership Blueprint, in a 10-slide carousel.</p></a>
-          <a class="note" href="fieldnotes/leadership-not-a-title.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><rect x="70" y="150" width="52" height="40" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="122" y="126" width="52" height="64" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="174" y="102" width="52" height="88" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="226" y="78" width="52" height="112" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="248" cy="62" r="9" style="fill:var(--art-ink)"/><path d="M248 71v14m-8 14l8-14 8 14" fill="none" stroke-width="1.4" style="stroke:var(--art-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M52 190h256"/></g></svg></span><span class="cat">Leadership learning</span><h3>Leadership is a relationship, not a title.</h3><p>What I learned about moving from doing the work to leading it, in a 10-slide carousel.</p></a>
-          <a class="note" href="fieldnotes/nvlink.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="105" r="66"/><path d="M180 105L246 105M180 105L227 152M180 105L180 171M180 105L133 152M180 105L114 105M180 105L133 58M180 105L180 39M180 105L227 58"/></g><rect x="237" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="162" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="105" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="49" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="30" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="49" width="18" height="18" style="fill:var(--art-ink)"/><circle cx="180" cy="105" r="15" style="fill:var(--art-accent)"/><path d="M173 105h14m-7-7v14" fill="none" style="stroke:var(--art-on-accent)"/></svg></span><span class="cat">GPU architecture</span><h3>Eight GPUs were never eight times the machine.</h3><p>Why interconnect bandwidth, not teraflops, caps GPU scaling.</p></a>
-          <a class="note" href="fieldnotes/memory-bound.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M40 170h280M40 170V40"/></g><path d="M52 160L170 62h128" fill="none" stroke-width="1.6" style="stroke:var(--art-accent)"/><path d="M112 138V111" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="112" cy="141" r="5" fill="#009689"/><g style="fill:var(--art-ink)"><rect x="262" y="108" width="40" height="12"/><rect x="262" y="124" width="40" height="12"/><rect x="262" y="140" width="40" height="12"/></g></svg></span><span class="cat">LLM inference</span><h3>Most people buy GPUs for TFLOPs. That is the wrong number to optimize.</h3><p>LLM inference is memory bound, not compute bound.</p></a>
-          <a class="note" href="fieldnotes/lead-without-managing.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-dasharray="3 4"><path d="M180 92L110 52M180 92V42M180 92l70-40"/></g><g fill="none" style="stroke:var(--art-accent)"><circle cx="110" cy="46" r="9"/><circle cx="180" cy="34" r="9"/><circle cx="250" cy="46" r="9"/></g><rect x="162" y="92" width="36" height="36" style="fill:var(--art-ink)"/><path d="M172 110h16m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M180 128v26"/></g><path d="M180 150l16 14-16 14-16-14z" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="180" cy="164" r="4" fill="#009689"/></svg></span><span class="cat">Technical leadership</span><h3>You can lead without managing people.</h3><p>Senior technical roles shape how systems are built, without direct reports.</p></a>
+          <a class="note" href="fieldnotes/connection.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="m-30 98 210-76 210 76-210 76zM-30 123l210-76 210 76-210 76zM-30 148l210-76 210 76-210 76z"/><path d="M-30 98v50m210 26v50M390 98v50"/></g><path d="m100 93 80-29 80 29v45l-80 29-80-29z" style="fill:var(--art-surface);stroke:var(--art-accent)"/><path d="m100 93 80 29 80-29m-80 29v45" fill="none" style="stroke:var(--art-accent)"/><path d="m137 80 43 15 43-15m-43 15v27" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="180" cy="95" r="5" fill="#009689"/><path d="M180 60V37m-5 5 5-5 5 5" fill="none" stroke="#009689"/><circle cx="78" cy="151" r="3" style="fill:var(--art-accent)"/><circle cx="283" cy="151" r="3" style="fill:var(--art-accent)"/></svg></span><span class="cat">Architecture in Practice</span><h3>Design for the Day the Connection Fails.</h3><p>An IoT system reveals its architecture when the network stops cooperating.</p></a>
+          <a class="note" href="fieldnotes/ai-job.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="104" r="70"/><circle cx="180" cy="104" r="45"/><path d="M37 104h72m142 0h72M180 14v20m0 140v27"/><path d="m130 54 18 18m64 64 18 18m0-100-18 18m-64 64-18 18"/></g><rect x="151" y="75" width="58" height="58" rx="2" style="fill:var(--art-accent);stroke:var(--art-ink)"/><path d="M165 95h30m-30 9h21m-21 9h26" stroke-width="1.2" style="stroke:var(--art-on-accent)"/><rect x="53" y="93" width="22" height="22" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="296" cy="104" r="11" style="fill:var(--art-ink)"/><path d="m291 104 4 4 7-8" fill="none" stroke-width="1.2" style="stroke:var(--art-on-ink)"/><circle cx="180" cy="34" r="3" fill="#009689"/><circle cx="180" cy="174" r="3" fill="#009689"/></svg></span><span class="cat">Emerging Tech Reality</span><h3>Give AI a Job Before You Give It a Model.</h3><p>Start with the decision, the evidence, and what a useful answer would change.</p></a>
+          <a class="note" href="fieldnotes/clarity.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M65 160V72h230v88M123 160v-48h114v48M180 72v40"/><path d="M58 153l7 7 7-7m44 0 7 7 7-7m100 0 7 7 7-7m44 0 7 7 7-7"/></g><rect x="154" y="47" width="52" height="36" style="fill:var(--art-ink)"/><path d="M169 65h22m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g style="fill:var(--art-bg);stroke:var(--art-accent)"><circle cx="65" cy="171" r="11"/><circle cx="123" cy="171" r="11"/><circle cx="237" cy="171" r="11"/><circle cx="295" cy="171" r="11"/></g><circle cx="180" cy="112" r="5" fill="#009689"/><path d="M213 61h63m-5-5 5 5-5 5" fill="none" style="stroke:var(--art-accent)"/></svg></span><span class="cat">Technical Leadership</span><h3>Clarity Is Part of the Architecture.</h3><p>A system needs clear ownership just as much as it needs clear interfaces.</p></a>
+          <a class="note" href="fieldnotes/team-cultures.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-opacity="1" style="stroke:var(--art-accent)"><circle cx="152" cy="96" r="44"/><circle cx="208" cy="96" r="44"/><circle cx="180" cy="142" r="44"/></g><circle cx="180" cy="112" r="9" style="fill:var(--art-ink)"/><path d="M175 112l4 4 6-8" fill="none" style="stroke:var(--art-on-ink)" stroke-width="1.4"/><circle cx="126" cy="84" r="3" fill="#009689"/><circle cx="234" cy="84" r="3" fill="#009689"/><circle cx="180" cy="168" r="3" fill="#009689"/></svg></span><span class="cat">Leadership Learning</span><h3>Building Effective Team Cultures.</h3><p>Psychological safety, autonomy, and a personal Leadership Blueprint, in a 10-slide carousel.</p></a>
+          <a class="note" href="fieldnotes/leadership-not-a-title.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><rect x="70" y="150" width="52" height="40" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="122" y="126" width="52" height="64" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="174" y="102" width="52" height="88" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="226" y="78" width="52" height="112" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="248" cy="62" r="9" style="fill:var(--art-ink)"/><path d="M248 71v14m-8 14l8-14 8 14" fill="none" stroke-width="1.4" style="stroke:var(--art-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M52 190h256"/></g></svg></span><span class="cat">Leadership Learning</span><h3>Leadership Is a Relationship, Not a Title.</h3><p>What I learned about moving from doing the work to leading it, in a 10-slide carousel.</p></a>
+          <a class="note" href="fieldnotes/nvlink.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="105" r="66"/><path d="M180 105L246 105M180 105L227 152M180 105L180 171M180 105L133 152M180 105L114 105M180 105L133 58M180 105L180 39M180 105L227 58"/></g><rect x="237" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="162" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="105" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="49" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="30" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="49" width="18" height="18" style="fill:var(--art-ink)"/><circle cx="180" cy="105" r="15" style="fill:var(--art-accent)"/><path d="M173 105h14m-7-7v14" fill="none" style="stroke:var(--art-on-accent)"/></svg></span><span class="cat">GPU Architecture</span><h3>Eight GPUs Were Never Eight Times the Machine.</h3><p>Why interconnect bandwidth, not teraflops, caps GPU scaling.</p></a>
+          <a class="note" href="fieldnotes/memory-bound.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M40 170h280M40 170V40"/></g><path d="M52 160L170 62h128" fill="none" stroke-width="1.6" style="stroke:var(--art-accent)"/><path d="M112 138V111" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="112" cy="141" r="5" fill="#009689"/><g style="fill:var(--art-ink)"><rect x="262" y="108" width="40" height="12"/><rect x="262" y="124" width="40" height="12"/><rect x="262" y="140" width="40" height="12"/></g></svg></span><span class="cat">LLM Inference</span><h3>Most People Buy GPUs for TFLOPs. That Is the Wrong Number to Optimize.</h3><p>LLM inference is memory bound, not compute bound.</p></a>
+          <a class="note" href="fieldnotes/lead-without-managing.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-dasharray="3 4"><path d="M180 92L110 52M180 92V42M180 92l70-40"/></g><g fill="none" style="stroke:var(--art-accent)"><circle cx="110" cy="46" r="9"/><circle cx="180" cy="34" r="9"/><circle cx="250" cy="46" r="9"/></g><rect x="162" y="92" width="36" height="36" style="fill:var(--art-ink)"/><path d="M172 110h16m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M180 128v26"/></g><path d="M180 150l16 14-16 14-16-14z" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="180" cy="164" r="4" fill="#009689"/></svg></span><span class="cat">Technical Leadership</span><h3>You Can Lead Without Managing People.</h3><p>Senior technical roles shape how systems are built, without direct reports.</p></a>
         </div>
-        <p class="note-foot"><span>More on</span><a class="text-link" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a><a class="text-link" href="https://medium.com/@nagarjunr" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only">, opens in a new tab</span></a></p>
+        <p class="note-foot"><span>More On</span><a class="text-link" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a></p>
       </div>
     </section>
 
@@ -465,9 +494,9 @@
     <section id="blog" aria-labelledby="blog-title">
       <div class="wrap">
         <div class="blog-grid">
-          <div class="blog-intro"><p class="eyebrow">Blog</p><h2 id="blog-title">Silicon <em>to Systems</em></h2><p>My blog connects the decisions inside a chip with the systems we build around it. I write about edge AI, cloud architecture, and the engineering behind systems that scale.</p><a class="button" href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer">Read and subscribe <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only"> to Silicon to Systems, opens in a new tab</span></a></div>
-        <!-- blog:series:start --><div class="newsletter-topics newsletter-series"><p class="mono">The Agentic Architecture Arc</p><p class="topics-note">A seven-part series on production agent systems. Parts 1 to 4 are published, with the rest to follow.</p><a href="https://nagarjun.beehiiv.com/p/before-you-build-the-ai-agents-the-eight-layer-production-stack" target="_blank" rel="noopener noreferrer"><span>Part 1 / The map</span><h3>What eight vendors agree on, and where they do not</h3><p>The eight layers a production agent system needs.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-orchestration-patterns-compared" target="_blank" rel="noopener noreferrer"><span>Part 2 / Orchestration</span><h3>Nine patterns, eight vendors, and a decision tree</h3><p>Orchestration patterns, and a decision tree for choosing among them.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-tools-identity-and-policy-compared" target="_blank" rel="noopener noreferrer"><span>Part 3 / Tools and policy</span><h3>Eleven sources and the five checks between an agent and a tool</h3><p>Tools, identity, and policy for production agents.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/what-ai-agents-keep-and-where-their-code-runs" target="_blank" rel="noopener noreferrer"><span>Part 4 / Memory and runtime</span><h3>What agents keep, and where their code runs</h3><p>Memory, context, and runtime isolation across eleven vendor and model entries.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:series:end -->
-        <!-- blog:more:start --><div class="newsletter-topics newsletter-more"><p class="mono">More writing</p><a href="https://nagarjun.beehiiv.com/p/why-llm-scaling-doesn-t-work-like-microservice-scaling" target="_blank" rel="noopener noreferrer"><span>Cloud &amp; scale</span><h3>Why LLM scaling does not work like microservice scaling</h3><p>The GPU cold start your Kubernetes autoscaler was never built for.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu" target="_blank" rel="noopener noreferrer"><span>GPU architecture</span><h3>NVIDIA’s NVLink and the myth of the single GPU</h3><p>From 160 GB/s to 1.8 TB/s: how NVIDIA made eight GPUs act like one.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/the-physics-of-memory-why-llms-are-memory-bound-and-not-compute-bound" target="_blank" rel="noopener noreferrer"><span>Memory</span><h3>The physics of memory: why LLMs are memory-bound, not compute-bound</h3><p>Why the limit in LLM serving is memory, not compute.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/your-edge-llm-is-waiting-on-memory-not-math" target="_blank" rel="noopener noreferrer"><span>Edge AI</span><h3>Your edge LLM is waiting on memory, not math</h3><p>How speculative decoding trades spare compute for fewer weight reads.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://medium.com/@nagarjunr/internet-of-things-101-an-end-to-end-iot-journey-6d8ea5cfe13c" target="_blank" rel="noopener noreferrer"><span>Medium / 2020</span><h3>Internet of Things 101: an end-to-end IoT journey</h3><p>A Raspberry Pi and GrovePi with Django, MongoDB, and Azure, from collecting data to a web application.</p><span class="sr-only">Read on Medium, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/archive" target="_blank" rel="noopener noreferrer"><span>All posts</span><h3>Browse the full archive</h3><p>Every post in Silicon to Systems, on beehiiv.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:more:end -->
+          <div class="blog-intro"><p class="eyebrow">Blog</p><h2 id="blog-title">Silicon <em>to Systems</em></h2><p>My blog connects the decisions inside a chip with the systems we build around it. I write about edge AI, cloud architecture, and the engineering behind systems that scale.</p><a class="button" href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer">Read and Subscribe <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only"> to Silicon to Systems, opens in a new tab</span></a></div>
+        <!-- blog:series:start --><div class="newsletter-topics newsletter-series"><p class="mono">The Agentic Architecture Arc</p><p class="topics-note">A seven-part series on production agent systems. Parts 1 to 4 are published, with the rest to follow.</p><a href="https://nagarjun.beehiiv.com/p/before-you-build-the-ai-agents-the-eight-layer-production-stack" target="_blank" rel="noopener noreferrer"><span>Part 1 / The Map</span><h3>What Eight Vendors Agree on, and Where They Do Not</h3><p>The eight layers a production agent system needs.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-orchestration-patterns-compared" target="_blank" rel="noopener noreferrer"><span>Part 2 / Orchestration</span><h3>Nine Patterns, Eight Vendors, and a Decision Tree</h3><p>Orchestration patterns, and a decision tree for choosing among them.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-tools-identity-and-policy-compared" target="_blank" rel="noopener noreferrer"><span>Part 3 / Tools and Policy</span><h3>Eleven Sources and the Five Checks Between an Agent and a Tool</h3><p>Tools, identity, and policy for production agents.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/what-ai-agents-keep-and-where-their-code-runs" target="_blank" rel="noopener noreferrer"><span>Part 4 / Memory and Runtime</span><h3>What Agents Keep, and Where Their Code Runs</h3><p>Memory, context, and runtime isolation across eleven vendor and model entries.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:series:end -->
+        <!-- blog:more:start --><div class="newsletter-topics newsletter-more"><p class="mono">More Writing</p><a href="https://nagarjun.beehiiv.com/p/why-llm-scaling-doesn-t-work-like-microservice-scaling" target="_blank" rel="noopener noreferrer"><span>Cloud &amp; Scale</span><h3>Why LLM Scaling Does Not Work Like Microservice Scaling</h3><p>The GPU cold start your Kubernetes autoscaler was never built for.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu" target="_blank" rel="noopener noreferrer"><span>GPU Architecture</span><h3>NVIDIA’s NVLink and the Myth of the Single GPU</h3><p>From 160 GB/s to 1.8 TB/s: how NVIDIA made eight GPUs act like one.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/the-physics-of-memory-why-llms-are-memory-bound-and-not-compute-bound" target="_blank" rel="noopener noreferrer"><span>Memory</span><h3>The Physics of Memory: Why LLMs Are Memory-Bound, Not Compute-Bound</h3><p>Why the limit in LLM serving is memory, not compute.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/your-edge-llm-is-waiting-on-memory-not-math" target="_blank" rel="noopener noreferrer"><span>Edge AI</span><h3>Your Edge LLM Is Waiting on Memory, Not Math</h3><p>How speculative decoding trades spare compute for fewer weight reads.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://medium.com/@nagarjunr/internet-of-things-101-an-end-to-end-iot-journey-6d8ea5cfe13c" target="_blank" rel="noopener noreferrer"><span>Medium / 2020</span><h3>Internet of Things 101: An End-to-End IoT Journey</h3><p>A Raspberry Pi and GrovePi with Django, MongoDB, and Azure, from collecting data to a web application.</p><span class="sr-only">Read on Medium, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/archive" target="_blank" rel="noopener noreferrer"><span>All Posts</span><h3>Browse the Full Archive</h3><p>Every post in Silicon to Systems, on beehiiv.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:more:end -->
         </div>
       </div>
     </section>
@@ -475,26 +504,20 @@
     <!-- 6. Connect -->
     <section id="connect" aria-labelledby="connect-title">
       <div class="wrap">
-        <div class="head">
-          <p class="eyebrow">Connect</p>
-          <h2 id="connect-title">Good Conversations Build Better Systems</h2>
-          <p class="lede">I’m open to technical interviews, podcast conversations, architecture consulting, mentoring, and study and career guidance.</p>
-        </div>
         <div class="connect-grid">
-          <ul class="links">
-            <li><a href="https://github.com/nagarjunr" target="_blank" rel="noopener noreferrer"><span>GitHub<small>Code, tools, and research capsules</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>Professional profile and notes</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer"><span>Newsletter<small>Silicon to Systems, on beehiiv</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="mailto:nagarjunrajen@gmail.com"><span>Email<small>nagarjunrajen@gmail.com</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-forward"/></svg></a></li>
-          </ul>
+          <div class="head">
+            <p class="eyebrow">Connect</p>
+            <h2 id="connect-title">Let’s Talk</h2>
+            <p class="lede">I’m open to general conversations, technical interviews, and podcast conversations. I’m also open to architecture consulting, mentoring, and study and career guidance.</p>
+          </div>
           <form class="contact" id="contact-form" action="mailto:nagarjunrajen@gmail.com" method="post" enctype="text/plain">
             <h3>Send a Message</h3>
             <div class="form-row">
               <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
-              <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="c-email">Your Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
             </div>
             <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
-            <div class="form-actions"><button class="button" type="submit">Send message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button><p class="form-note" id="c-note">Opens your email app with the message filled in.</p></div>
+            <div class="form-actions"><button class="button" type="submit">Send Message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button><p class="form-note" id="c-note">Opens your email app with the message filled in.</p></div>
           </form>
         </div>
       </div>
@@ -503,8 +526,8 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© Nagarjun Rajendran. Chicago area, United States.</span>
-      <nav aria-label="Profile files"><a href="assets/nagarjun-rajendran-profile.pdf" download>Profile (PDF)</a><a href="assets/nagarjun-rajendran-profile.txt">Profile (text)</a><a href="profile.json">profile.json</a><a href="llms.txt">llms.txt</a><a href="#top">Back to top</a></nav>
+      <span>© Nagarjun Rajendran</span>
+      <a href="#top">Back to Top</a>
     </div>
   </footer>
 
@@ -540,6 +563,15 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
         document.querySelectorAll('main > section[id]').forEach((s) => io.observe(s));
       }
+
+      // Fade tiles in as they scroll into view
+      const tiles = document.querySelectorAll('.arc li');
+      if ('IntersectionObserver' in window) {
+        const reveal = new IntersectionObserver((entries, obs) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } });
+        }, { threshold: 0.15 });
+        tiles.forEach((el) => reveal.observe(el));
+      } else { tiles.forEach((el) => el.classList.add('in')); }
 
       // Contact form: compose an email in the visitor's mail app
       const form = document.getElementById('contact-form');

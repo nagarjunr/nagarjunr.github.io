@@ -49,7 +49,7 @@ def html_blocks() -> tuple[str, str]:
     for number, part in enumerate(s['parts'], 1):
         series += tile(f'Part {number} / {part["label"]}', part['title'], part['description'], part['url'])
     series += '</div>'
-    more = '<div class="newsletter-topics newsletter-more"><p class="mono">More writing</p>'
+    more = '<div class="newsletter-topics newsletter-more"><p class="mono">More Writing</p>'
     for post in DATA['more'] + [DATA['archive']]:
         more += tile(post['label'], post['title'], post['description'], post['url'])
     more += '</div>'
