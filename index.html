@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#F8FAFC">
   <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <meta name="twin-api" content="https://nagarjun-twin-api.vercel.app">
-  <meta name="description" content="Nagarjun Rajendran. IoT Cloud Solutions Architecture, practical GenAI, technical leadership, and fieldnotes from hands-on learning.">
-  <title>Nagarjun | IoT Cloud Architecture, GenAI &amp; Technical Leadership</title>
+  <meta name="description" content="Nagarjun Rajendran. Technology Solutions Architecture in IoT, Cloud and Applied AI. Experience, open source, papers, notes, and the Silicon to Systems blog.">
+  <title>Nagarjun Rajendran | IoT, Cloud &amp; Applied AI Solutions Architect</title>
   <link rel="icon" href="assets/silicon-to-systems-icon.png">
   <link rel="preload" href="assets/fonts/ArbutusSlab-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="alternate" type="application/json" href="profile.json" title="Machine-readable professional profile">
   <link rel="canonical" href="https://nagarjunr.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nagarjun | Connected systems. Clear thinking.">
-  <meta property="og:description" content="Nagarjun Rajendran on IoT Cloud Solutions Architecture, practical GenAI, and technical leadership.">
+  <meta property="og:description" content="Nagarjun Rajendran on Technology Solutions Architecture in IoT, Cloud and Applied AI.">
   <meta property="og:url" content="https://nagarjunr.github.io/">
   <style>
     @font-face {
@@ -60,577 +60,203 @@
     :root { color-scheme: light; }
     :root[data-theme=dark] { color-scheme: dark; --paper: #0F172B; --ink: #F8FAFC; --muted: #A3B1C6; --line: #2B3A55; --wash: #16213A; --card: #1D293D; --accent: #00D5BE; --panel: #020618; --art-bg: #12243A; --art-surface: #1D293D; --art-ink: #E2E8F0; --art-on-ink: #0F172B; --art-accent: #00D5BE; --art-on-accent: #0F172B; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --paper: #0F172B; --ink: #F8FAFC; --muted: #A3B1C6; --line: #2B3A55; --wash: #16213A; --card: #1D293D; --accent: #00D5BE; --panel: #020618; --art-bg: #12243A; --art-surface: #1D293D; --art-ink: #E2E8F0; --art-on-ink: #0F172B; --art-accent: #00D5BE; --art-on-accent: #0F172B; } }
-    .notes-grid .note-card:nth-child(1) { --art-bg: #DFF2FE; }
-    .notes-grid .note-card:nth-child(2) { --art-bg: #ECFEFF; }
-    .notes-grid .note-card:nth-child(3) { --art-bg: #F0FDFA; }
-    :root[data-theme=dark] .notes-grid .note-card:nth-child(1) { --art-bg: #12243A; }
-    :root[data-theme=dark] .notes-grid .note-card:nth-child(2) { --art-bg: #10283A; }
-    :root[data-theme=dark] .notes-grid .note-card:nth-child(3) { --art-bg: #0F2A2F; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) .notes-grid .note-card:nth-child(1) { --art-bg: #12243A; }
-      :root:not([data-theme]) .notes-grid .note-card:nth-child(2) { --art-bg: #10283A; }
-      :root:not([data-theme]) .notes-grid .note-card:nth-child(3) { --art-bg: #0F2A2F; }
-    }
+    /* ===== Material Design 3 layer: tonal surfaces, state layers, elevation, shape capped at 2-3px ===== */
+    :root { --r-xs: 2px; --r-sm: 2px; --r-md: 3px; --r-lg: 3px; --ease: cubic-bezier(.2, 0, 0, 1); --dur-s: 150ms; --dur-m: 250ms; --on-primary:#fff;--primary-container:#CFF3EC;--on-primary-container:#00201C;--secondary-container:#DCE5EE;--on-secondary-container:#0F172B;--outline:#6B7C93;--error:#B3261E;--error-container:#F9DEDC;--on-error-container:#410E0B;
+      --sc-low: color-mix(in srgb, var(--accent) 4%, var(--paper)); --sc: color-mix(in srgb, var(--accent) 7%, var(--paper));
+      --sc-high: color-mix(in srgb, var(--accent) 10%, var(--paper)); --sc-highest: color-mix(in srgb, var(--accent) 13%, var(--paper));
+      --shadow-1: 0 1px 2px rgba(15,23,43,.30), 0 1px 3px 1px rgba(15,23,43,.15);
+      --shadow-2: 0 1px 2px rgba(15,23,43,.30), 0 2px 6px 2px rgba(15,23,43,.15);
+      --shadow-3: 0 1px 3px rgba(15,23,43,.30), 0 4px 8px 3px rgba(15,23,43,.15); }
+    :root[data-theme=dark] { --on-primary:#00201C;--primary-container:#00504A;--on-primary-container:#B8F2E6;--secondary-container:#2B3A55;--on-secondary-container:#E2E8F0;--outline:#8595AD;--error:#F2B8B5;--error-container:#8C1D18;--on-error-container:#F9DEDC; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --on-primary:#00201C;--primary-container:#00504A;--on-primary-container:#B8F2E6;--secondary-container:#2B3A55;--on-secondary-container:#E2E8F0;--outline:#8595AD;--error:#F2B8B5;--error-container:#8C1D18;--on-error-container:#F9DEDC; } }
+    /* ===== Base ===== */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 32px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-    .system button:focus-visible { outline-color: var(--teal-400); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     ::selection { background: var(--accent); color: var(--paper); }
-    .wrap { max-width: 1340px; margin: auto; padding-left: 64px; padding-right: 64px; }
-    .skip { position: fixed; top: 10px; left: 10px; z-index: 99; padding: 14px; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
-    .skip:focus { transform: translateY(0); }
-    .mono { font: 10px/1.6 var(--mono); letter-spacing: 1.2px; text-transform: uppercase; }
-    .arrow { display: inline-block; transition: transform .2s; }
-    .text-link:hover .arrow, .button:hover .arrow { transform: translate(3px, -3px); }
-    header { position: relative; z-index: 5; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); }
-    .nav { height: 91px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 400; letter-spacing: -1.5px; text-decoration: none; }
-    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; background: var(--panel); color: var(--teal-400); font: 18px/1 var(--mono); letter-spacing: -4px; padding-right: 4px; }
-    .brand-dot { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 31px; }
-    .nav-right > a { text-decoration: none; font-size: 12px; padding: 7px 0; }
-    .nav-right > a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--accent); }
-    .nav-right > .nav-github { padding: 10px 14px; border: 1px solid var(--ink); }
-    .nav-note { display: flex; align-items: center; gap: 9px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 23px; font-size: 9px; }
-    .pin { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
-    .hero { padding-top: 65px; padding-bottom: 30px; }
-    .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 29px; }
-    .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--accent); }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 62px; align-items: center; }
-    .hero h1 { font-size: clamp(56px, 5.8vw, 82px); font-weight: 400; line-height: 1.045; letter-spacing: -4px; margin: 0 0 27px; }
-    .hero h1 em { color: var(--accent); font-family: var(--display); font-weight: 400; letter-spacing: -3.6px; }
-    .hero-intro { font-size: 17px; line-height: 1.8; max-width: 450px; margin: 0; color: var(--muted); }
-    .hero-intro strong { color: var(--ink); font-weight: 400; }
-    .actions { display: flex; align-items: center; gap: 26px; margin-top: 32px; flex-wrap: wrap; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; border: 1px solid var(--ink); padding: 17px 21px; min-height: 50px; background: var(--ink); color: var(--paper); font-size: 12px; text-decoration: none; transition: background .2s; }
-    .button:hover { background: var(--ink); box-shadow: 4px 4px 0 var(--teal-400); }
-    .text-link { display: inline-flex; align-items: center; gap: 18px; text-decoration: none; font-size: 12px; }
-    .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
-    .hero-caption { display: flex; align-items: center; gap: 10px; margin-top: 33px; color: var(--muted); font-size: 11px; }
-    .hero-caption::before { content: '↳'; color: var(--accent); font-size: 20px; }
-    .system { position: relative; background: var(--panel); color: var(--slate-50); box-shadow: 12px 12px 0 #00786F26; margin-top: 8px; overflow: hidden; }
-    .system-top { display: flex; justify-content: space-between; align-items: center; padding: 23px 25px 0; }
-    .system-top .mono { font-size: 9px; letter-spacing: 1px; }
-    .system-live { display: flex; align-items: center; gap: 7px; color: var(--teal-400); }
-    .system-live::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--teal-400); }
-    .system-art { width: 100%; height: auto; display: block; }
-    .system-art .gridline { stroke: var(--slate-50); stroke-opacity: .13; stroke-width: 1; }
-    .system-art .route { fill: none; stroke: var(--slate-50); stroke-width: 1; stroke-dasharray: 3 5; opacity: .35; }
-    .system-art .route-active { fill: none; stroke: var(--teal-400); stroke-width: 1.7; stroke-dasharray: 5 9; animation: signal 8s linear infinite; }
-    .system-art .layer { transition: opacity .3s, transform .25s cubic-bezier(.2,0,0,1); }
-    .system-art .layer.is-active { transform: translateY(-7px); }
-    .system-art .rail { fill: none; stroke: var(--teal-400); stroke-width: 1; stroke-linecap: round; opacity: .22; transition: opacity .3s; pointer-events: none; }
-    .system-art .rail.is-lit { opacity: .7; }
-    .system-art .packet { fill: var(--teal-400); opacity: 0; transition: opacity .3s; pointer-events: none; filter: drop-shadow(0 0 3px var(--teal-400)); }
-    .system-art .packet.is-lit { opacity: 1; }
-    .insight-swap { animation: caption-in .22s cubic-bezier(.2,0,0,1) both; }
-    .system-art text { font-family: var(--mono); letter-spacing: 2px; font-size: 10px; }
-    .system-art .fine { font-size: 8px; letter-spacing: 1.2px; fill: var(--slate-50); }
-    .system-art .device-icon { fill: none; stroke: var(--slate-50); stroke-width: 1.2; }
-    .system-art .active-surface { fill: var(--panel); stroke: var(--sky-500); transition: fill .3s; }
-    .system-art .layer-title { fill: var(--slate-50); }
-    .system-art .is-active .active-surface { fill: var(--teal-400); stroke: var(--teal-400); }
-    .system-art .is-active .layer-title { fill: var(--slate-900); }
-    .system-controls { display: flex; gap: 8px; padding: 0 24px 20px; }
-    .layer-button { flex: 1; padding: 9px 12px; border: 1px solid #F8FAFC80; min-height: 37px; background: transparent; color: var(--slate-50); font: 10px/1.2 var(--mono); }
-    .layer-button[aria-pressed=true] { background: var(--teal-400); color: var(--slate-900); border-color: var(--teal-400); }
-    .layer-button:hover { border-color: var(--teal-400); }
-    .system-insight { display: grid; grid-template-columns: 25px 1fr; gap: 11px; min-height: 112px; padding: 20px 25px 23px; border-top: 1px solid #F8FAFC38; }
-    .insight-index { font: 10px var(--mono); color: var(--teal-400); padding-top: 3px; }
-    .insight-title { font-size: 12px; font-weight: 400; margin: 0 0 7px; }
-    .insight-copy { font-size: 11px; line-height: 1.75; color: var(--slate-300); margin: 0; max-width: 330px; }
-    .hero-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 51px; padding: 28px 0 17px; border-top: 1px solid var(--line); gap: 20px; }
-    .hero-bottom > .mono { color: var(--muted); font-size: 9px; }
-    .focus-list { display: flex; gap: 23px; align-items: center; font-size: 11px; }
-    .focus-list span + span::before { content: '+'; color: var(--accent); margin-right: 23px; font: 11px var(--mono); }
-    .scroll-cue { text-decoration: none; color: inherit; }
-    .section-label { display: flex; align-items: center; gap: 13px; color: var(--muted); margin: 0 0 23px; }
-    .section-label > span { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; }
-    .section-heading h2, .about h2 { font-size: 44px; line-height: 1.13; letter-spacing: -1.8px; font-weight: 400; margin: 0; }
-    .section-heading h2 em, .about h2 em { font-family: var(--display); font-weight: 400; }
-    .section-heading > p { font-size: 13px; line-height: 1.85; max-width: 305px; margin: 0; color: var(--muted); }
-    .work { border-top: 1px solid var(--line); padding-top: 63px; padding-bottom: 70px; }
-    .work-list { margin-top: 38px; border-top: 1px solid var(--line); }
-    .work-item { display: grid; grid-template-columns: 45px 1.1fr 1.3fr; gap: 26px; padding: 30px 0; border-bottom: 1px solid var(--line); }
-    .work-index { color: var(--accent); font: 12px var(--mono); padding-top: 4px; }
-    .work-title h3 { margin: 0 0 13px; font-size: 23px; line-height: 1.25; letter-spacing: -.6px; font-weight: 400; }
-    .work-status { display: inline-flex; align-items: center; gap: 7px; font: 9px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .6px; }
-    .work-status::before { content: ''; display: block; width: 6px; height: 6px; background: var(--accent); }
-    .work-status.concept::before { background: transparent; border: 1px solid var(--ink); }
-    .work-detail p { font-size: 13px; line-height: 1.9; color: var(--muted); margin: 0 0 14px; }
-    .work-note a { text-decoration: underline; text-underline-offset: 3px; }
-    .stack { display: flex; gap: 7px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
-    .stack li { border: 1px solid var(--line); padding: 5px 8px; font: 9px/1.4 var(--mono); }
-    .work-footnote { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 20px 0 0 71px; max-width: 760px; }
-    .fieldnotes { border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 75px; }
-    .note-filters { display: flex; gap: 6px; margin: 31px 0 27px; flex-wrap: wrap; }
-    .filter { padding: 8px 14px; min-height: 35px; border: 1px solid transparent; background: none; color: var(--ink); font-size: 11px; }
-    .filter[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-    .filter:hover:not([aria-pressed=true]) { border-color: var(--ink); }
-    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
-    .note-card { display: flex; flex-direction: column; min-width: 0; }
-    .note-card[hidden] { display: none; }
-    .note-art { aspect-ratio: 1.66; position: relative; overflow: hidden; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: var(--art-bg); }
-    .note-art svg { width: 100%; height: 100%; display: block; transition: transform .5s; }
-    .note-card:hover .note-art svg { transform: scale(1.04); }
-    .art-caption { position: absolute; left: 15px; bottom: 12px; font: 8px var(--mono); letter-spacing: 1px; color: var(--ink); }
-    .note-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 21px; font: 8px var(--mono); letter-spacing: .5px; text-transform: uppercase; }
-    .note-meta span:first-child { border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
-    .note-card h3 { font-size: 23px; letter-spacing: -.65px; line-height: 1.3; font-weight: 400; margin: 13px 0 10px; }
-    .note-card p { font-size: 12px; line-height: 1.85; color: var(--muted); margin: 0 0 23px; }
-    .note-read { background: none; border: 0; border-top: 1px solid var(--line); padding: 15px 0 0; display: flex; align-items: center; justify-content: space-between; text-align: left; font-size: 11px; width: 100%; margin-top: auto; }
-    .note-read .arrow { font-size: 19px; }
-    .note-read:hover .arrow { transform: translate(3px, -3px); }
-    .filter-status { font-size: 11px; color: var(--muted); margin: 24px 0 0; min-height: 15px; }
-    .series-note { margin: 10px 0 0; font-size: 11px; line-height: 1.9; color: var(--muted); }
-    .series-tags { display: flex; flex-wrap: wrap; gap: 8px 21px; margin-top: 22px; padding-top: 21px; border-top: 1px solid var(--line); font: 9px/1.7 var(--mono); }
-    .about { background: var(--panel); color: var(--slate-50); padding-top: 66px; padding-bottom: 67px; }
-    .about .section-label, .about .section-label > span { color: var(--slate-50); }
-    .about .section-label > span { border-color: var(--teal-400); }
-    .about-grid { display: grid; grid-template-columns: .95fr 1.25fr; gap: 83px; }
-    .about h2 { font-size: 46px; max-width: 390px; }
-    .about h2 em { color: var(--teal-400); }
-    .about-intro { font-size: 14px; line-height: 1.9; margin: 2px 0 20px; color: var(--slate-300); }
-    .about-intro strong { font-weight: 400; color: var(--slate-50); }
-    .about-note { font-size: 12px; line-height: 1.9; color: var(--slate-300); max-width: 330px; margin-top: 25px; }
-    .about-name { font: 10px/1.7 var(--mono); letter-spacing: .5px; color: var(--slate-50); margin-top: 29px; }
-    .principles { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 25px; }
-    .principles span { font: 9px var(--mono); padding: 9px 12px; border: 1px solid #F8FAFC66; color: var(--slate-50); }
-    .credentials { border-top: 1px solid #F8FAFC40; margin: 27px 0 0; padding: 0; list-style: none; }
-    .credentials li { padding: 15px 0; border-bottom: 1px solid #F8FAFC40; display: grid; grid-template-columns: 105px 1fr; gap: 18px; align-items: baseline; font-size: 12px; line-height: 1.7; }
-    .credentials li > span:first-child { font: 9px var(--mono); color: var(--slate-300); text-transform: uppercase; letter-spacing: .7px; }
-    .credentials small { color: var(--slate-300); font-size: 11px; }
-    .profile-download { margin-top: 25px; border: 0; border-bottom: 1px solid var(--slate-50); padding: 0 0 7px; background: transparent; gap: 35px; }
-    .about a:focus-visible { outline-color: var(--teal-400); }
-    .about-links { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
-    .now { margin-top: 46px; padding-top: 31px; border-top: 1px solid #F8FAFC40; display: grid; grid-template-columns: .95fr 1.25fr; gap: 83px; }
-    .now .mono { color: var(--teal-400); margin: 0; }
-    .now p:last-child { margin: 0; font-size: 12px; line-height: 1.9; color: var(--slate-300); }
-    footer { padding-top: 27px; padding-bottom: 29px; }
-    .footer-main { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-brand { font-size: 17px; font-weight: 400; letter-spacing: -.6px; }
-    .footer-thought { font-size: 11px; color: var(--muted); }
-    .back-top { display: flex; align-items: center; gap: 15px; font-size: 11px; text-decoration: none; }
-    .footer-fine { display: flex; justify-content: space-between; margin-top: 25px; border-top: 1px solid var(--line); padding-top: 17px; color: var(--muted); font: 9px/1.7 var(--mono); gap: 24px; }
-    .palette-mark { display: flex; gap: 3px; margin-top: 19px; }
-    .palette-mark span { display: block; height: 3px; width: 28px; background: var(--sky-500); }
-    .palette-mark span:nth-child(2) { background: var(--teal-400); }
-    .palette-mark span:nth-child(3) { background: var(--accent); }
-    .palette-mark span:nth-child(4) { background: var(--cyan-400); }
-    .palette-mark span:nth-child(5) { background: var(--teal-600); }
-    dialog { width: min(780px, calc(100% - 36px)); max-height: calc(100dvh - 48px); border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 0; box-shadow: 0 30px 100px #0F172B4D; }
-    dialog::backdrop { background: #0F172BCF; backdrop-filter: blur(5px); }
-    .dialog-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; background: var(--panel); color: var(--slate-50); border-bottom: 2px solid var(--teal-400); padding: 16px 27px; }
-    .dialog-top .mono { font-size: 9px; }
-    .close-button { width: 38px; height: 38px; border: 1px solid #F8FAFC80; background: transparent; color: var(--slate-50); font-size: 24px; line-height: 1; display: grid; place-items: center; }
-    .close-button:hover { background: #F8FAFC1A; }
-    .close-button:focus-visible { outline-color: var(--teal-400); }
-    .article-content { padding: 35px 53px 46px; }
-    .article-content .article-category { color: var(--ink); margin: 0 0 17px; font-size: 10px; }
-    .article-content h2 { font-size: 39px; line-height: 1.15; font-weight: 400; letter-spacing: -1.4px; margin: 0 0 27px; }
-    .article-content .lead { font-size: 18px; line-height: 1.65; margin: 0 0 30px; color: var(--ink); }
-    .article-content p, .article-content li { font-size: 15px; line-height: 1.85; color: var(--muted); }
-    .article-content h3 { font-size: 20px; font-weight: 400; margin: 30px 0 8px; letter-spacing: -.3px; }
-    .article-content ul { padding-left: 22px; }
-    .article-content li { padding-left: 4px; margin-bottom: 8px; }
-    .article-content blockquote { border-left: 3px solid var(--accent); margin: 28px 0; padding: 4px 0 4px 22px; font-family: var(--display); font-size: 23px; line-height: 1.5; }
-    .article-footer { margin-top: 35px; padding-top: 23px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .article-footer p { font-size: 11px; color: var(--muted); margin: 0; }
-    .share-note { background: var(--ink); border: 0; color: var(--paper); font-size: 11px; padding: 12px 16px; min-width: 130px; }
-    .share-fallback { width: 100%; padding: 12px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); font: 11px var(--mono); margin-top: 15px; }
-    body.modal-open { overflow: hidden; }
-    .no-js { padding: 15px 25px; background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: 13px; line-height: 1.6; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    .wrap { max-width: 1080px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .icon { width: 1.15em; height: 1.15em; fill: currentColor; flex-shrink: 0; vertical-align: -0.2em; }
-    .arrow.icon { vertical-align: -0.18em; }
-    .pin.icon { width: 15px; height: 15px; fill: var(--accent); background: none; border-radius: 0; }
-    .menu-toggle .icon { width: 22px; height: 22px; }
+    .skip { position: fixed; top: 10px; left: 10px; z-index: 99; padding: 12px 16px; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+
+    /* ===== Controls ===== */
+    .button, .text-link, .theme-toggle, .menu-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-radius: var(--r-sm); text-decoration: none; font-size: 15px; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
+    .button { padding: 0 22px; background: var(--accent); color: var(--on-primary); border: 1px solid var(--accent); }
+    .button:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+    .button.ghost { background: transparent; color: var(--ink); border-color: var(--outline); }
+    .button.ghost:hover { background: var(--sc-high); }
+    .text-link { padding: 0 8px; color: var(--accent); }
+    .text-link:hover { background: var(--sc-high); }
+    .theme-toggle, .menu-toggle { width: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); }
+    .theme-toggle:hover, .menu-toggle:hover { background: var(--sc-high); color: var(--ink); }
+    .theme-toggle { display: none; }
+    .js .theme-toggle { display: inline-flex; }
+    .theme-toggle .i-sun, :root[data-theme=dark] .theme-toggle .i-moon { display: none; }
+    :root[data-theme=dark] .theme-toggle .i-sun { display: inline; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) .theme-toggle .i-sun { display: inline; } :root:not([data-theme]) .theme-toggle .i-moon { display: none; } }
+    .menu-toggle { display: none; width: auto; padding: 0 12px; }
     .menu-toggle .i-close, .menu-toggle[aria-expanded=true] .i-menu { display: none; }
     .menu-toggle[aria-expanded=true] .i-close { display: inline; }
-    .scroll-cue { display: inline-flex; padding: 6px; }
-    .scroll-cue .icon { width: 24px; height: 24px; }
-    .close-button .icon { width: 24px; height: 24px; }
-    .theme-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); place-items: center; padding: 0; }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    .theme-toggle .icon { width: 22px; height: 22px; }
-    .theme-toggle .i-sun { display: none; }
-    :root[data-theme=dark] .theme-toggle .i-sun { display: inline; }
-    :root[data-theme=dark] .theme-toggle .i-moon { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) .theme-toggle .i-sun { display: inline; }
-      :root:not([data-theme]) .theme-toggle .i-moon { display: none; }
-    }
-    .js .theme-toggle { display: inline-grid; }
-    @media print { .theme-toggle { display: none !important; } }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .hero-animate { animation: arrive .7s ease-out both; }
-    .system { animation: arrive .85s ease-out .1s both; }
-    @keyframes signal { to { stroke-dashoffset: -112; } }
-    @keyframes caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @media (min-width: 1500px) {
-      .wrap { max-width: 1440px; padding-left: 80px; padding-right: 80px; }
-      .hero-grid { gap: 83px; }
-      .hero h1 { font-size: 88px; }
-      .hero { padding-top: 78px; }
-      .hero-intro { font-size: 18px; }
-    }
-    @media (max-width: 1080px) {
-      .wrap { padding-left: 38px; padding-right: 38px; }
-      .hero-grid { gap: 32px; }
-      .hero h1 { font-size: 61px; letter-spacing: -3px; }
-      .hero-intro { font-size: 15px; }
-      .nav-note { display: none; }
-      .about-grid, .now { gap: 45px; }
-      .actions { gap: 18px; }
-      .button { padding: 15px 17px; gap: 19px; }
-      .section-heading h2 { font-size: 39px; }
-      .note-card h3 { font-size: 21px; }
-      .notes-grid { gap: 21px; }
-      .focus-list { gap: 16px; }
-      .focus-list span + span::before { margin-right: 16px; }
-      .work-item { grid-template-columns: 30px 1fr 1.2fr; gap: 22px; }
-      .work-footnote { margin-left: 52px; }
-    }
-    @media (max-width: 760px) {
-      .wrap { padding-left: 25px; padding-right: 25px; }
-      .nav { height: 75px; gap: 15px; }
-      .brand { font-size: 26px; gap: 10px; }
-      .brand-mark { width: 26px; height: 26px; font-size: 16px; }
-      .nav-right { gap: 21px; }
-      .nav-right > a { font-size: 11px; }
-      .nav-right > .nav-github { display: none; }
-      .hero { padding-top: 39px; padding-bottom: 16px; }
-      .hero-eyebrow { font-size: 9px; letter-spacing: .65px; margin-bottom: 24px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero h1 { font-size: clamp(52px, 10vw, 74px); letter-spacing: -2.8px; max-width: 590px; margin-bottom: 22px; }
-      .hero h1 em { letter-spacing: -2.6px; }
-      .hero-intro { font-size: 16px; max-width: 530px; }
-      .hero-caption { margin-top: 25px; }
-      .actions { margin-top: 27px; gap: 23px; }
-      .system { max-width: 530px; width: 100%; justify-self: center; box-shadow: 8px 8px 0 #00786F26; }
-      .system-art { max-height: 330px; }
-      .system-insight { min-height: 107px; }
-      .insight-copy { max-width: none; font-size: 12px; }
-      .insight-title { font-size: 13px; }
-      .layer-button { font-size: 11px; min-height: 39px; }
-      .hero-bottom { margin-top: 39px; padding: 24px 0 18px; gap: 15px; align-items: start; }
-      .hero-bottom > .mono { max-width: 90px; font-size: 8px; }
-      .focus-list { flex-direction: column; align-items: start; gap: 7px; font-size: 10px; }
-      .focus-list span + span::before { display: none; }
-      .scroll-cue { align-self: center; }
-      .section-heading { display: block; }
-      .section-heading h2 { font-size: 37px; }
-      .section-heading > p { margin-top: 18px; max-width: 370px; font-size: 13px; }
-      .section-label { font-size: 9px; margin-bottom: 19px; }
-      .work { padding-top: 43px; padding-bottom: 44px; }
-      .work-list { margin-top: 28px; }
-      .work-item { grid-template-columns: 25px 1fr; gap: 14px 15px; padding: 25px 0; }
-      .work-title h3 { font-size: 24px; max-width: 340px; }
-      .work-index { grid-row: 1 / 3; }
-      .work-detail { grid-column: 2; }
-      .work-detail p { font-size: 12px; }
-      .work-footnote { margin-left: 40px; font-size: 10px; }
-      .fieldnotes { padding-top: 43px; padding-bottom: 48px; }
-      .note-filters { margin-top: 25px; gap: 3px; }
-      .filter { font-size: 10px; padding: 8px 11px; }
-      .notes-grid { grid-template-columns: 1fr; gap: 30px; }
-      .note-card { display: grid; grid-template-columns: 150px 1fr; column-gap: 21px; position: relative; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
-      .note-art { grid-row: 1 / 5; aspect-ratio: 1 / 1; align-self: start; min-height: 150px; }
-      .art-caption { display: none; }
-      .note-meta { margin-top: 1px; font-size: 8px; gap: 10px; flex-wrap: wrap; }
-      .note-card h3 { font-size: 21px; margin: 9px 0; line-height: 1.23; }
-      .note-card p { font-size: 11px; margin-bottom: 11px; line-height: 1.65; }
-      .note-read { border: 0; padding-top: 0; font-size: 10px; min-height: 32px; }
-      .filter-status { margin-top: 19px; }
-      .series-tags { gap: 7px 13px; font-size: 8px; }
-      .about { padding-top: 43px; padding-bottom: 45px; }
-      .about-grid { grid-template-columns: 1fr; gap: 27px; }
-      .about h2 { font-size: 41px; max-width: 400px; }
-      .about-note { max-width: 450px; margin-top: 18px; }
-      .about-name { margin-top: 20px; }
-      .principles { margin-top: 20px; }
-      .about-intro { font-size: 14px; line-height: 1.9; }
-      .credentials { margin-top: 24px; }
-      .credentials li { grid-template-columns: 96px 1fr; gap: 14px; }
-      .profile-download { margin-top: 23px; }
-      .now { margin-top: 30px; padding-top: 25px; grid-template-columns: 1fr; gap: 12px; }
-      .footer-main { flex-wrap: wrap; gap: 15px; }
-      .footer-brand { width: calc(100% - 110px); }
-      .footer-thought { order: 3; width: 100%; }
-      .footer-fine { font-size: 8px; margin-top: 21px; align-items: start; }
-      .footer-fine span:last-child { max-width: 175px; text-align: right; }
-      .article-content { padding: 29px 25px 32px; }
-      .article-content h2 { font-size: 32px; }
-      .article-content .lead { font-size: 17px; }
-      .dialog-top { padding: 13px 19px; }
-      .article-content p, .article-content li { font-size: 14px; }
-      .article-footer { align-items: start; }
-      .article-footer p { max-width: 150px; font-size: 10px; }
-    }
-    @media (max-width: 420px) {
-      .wrap { padding-left: 21px; padding-right: 21px; }
-      .nav-right { gap: 15px; }
-      .nav-right > a { font-size: 10px; }
-      .hero h1 { font-size: 52px; }
-      .hero-intro { font-size: 15px; }
-      .hero-eyebrow { font-size: 8px; }
-      .actions { gap: 19px; }
-      .text-link { font-size: 11px; }
-      .button { font-size: 11px; gap: 16px; padding: 15px; }
-      .note-card { grid-template-columns: 112px 1fr; column-gap: 17px; }
-      .note-art { min-height: 128px; aspect-ratio: auto; height: 100%; }
-      .note-art svg { width: 190%; max-width: none; }
-      .note-meta { font-size: 7px; }
-      .note-card h3 { font-size: 20px; }
-      .note-meta span:last-child { display: none; }
-      .section-heading h2 { font-size: 34px; }
-      .system-insight { padding: 18px 20px; }
-      .system-top { padding: 19px 20px 0; }
-      .system-controls { padding-left: 20px; padding-right: 20px; gap: 6px; }
-      .layer-button { font-size: 9px; }
-      .system-top .mono { font-size: 8px; }
-      .article-footer { flex-direction: column; }
-      .article-footer p { max-width: none; }
-      .article-content { padding-left: 22px; padding-right: 22px; }
-      .article-content h2 { font-size: 29px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .system-art .packet { display: none; }
-    }
-    @media print {
-      header, .actions, .hero-caption, .hero-bottom, .note-filters, .filter-status, .note-read, .profile-download, .back-top, dialog { display: none !important; }
-      .wrap { max-width: none; padding: 0; }
-      .hero { padding-top: 0; }
-      .hero h1 { font-size: 48px; }
-      .hero-grid { gap: 30px; }
-      .hero-intro { font-size: 12px; }
-      .system { box-shadow: none; print-color-adjust: exact; }
-      .work, .fieldnotes { padding: 27px 0; }
-      .work-item { break-inside: avoid; }
-      .work-item h3 { font-size: 18px; }
-      .work-detail p { font-size: 11px; }
-      .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .note-card { display: flex; break-inside: avoid; border: 0; }
-      .note-card[hidden] { display: flex; }
-      .note-card h3 { font-size: 18px; }
-      .note-art { max-height: 100px; }
-      .about { print-color-adjust: exact; padding: 30px 0; }
-      .about-grid, .now { gap: 30px; }
-      .about h2 { font-size: 32px; }
-      .about-note, .about-intro { font-size: 11px; }
-      .credentials li { padding: 8px 0; }
-      .footer-fine { font-size: 8px; }
-    }
 
-    /* Arbutus Slab is the user's default family and has only a regular weight. */
-    html { font-synthesis: none; }
-    body, button, input { font-weight: 400; }
-    em, strong { font-style: normal; font-weight: 400; }
-    .text-emphasis { color: var(--ink); }
-    .brand { font-size: 28px; letter-spacing: -1px; }
-    .brand-mark { font-family: var(--display); }
-    .mono { font-size: 11px; line-height: 1.7; letter-spacing: .35px; }
-    .nav-right > a { font-size: 14px; }
-    .nav-note { font-size: 10px; letter-spacing: 0; }
-    .hero-eyebrow { font-size: 11px; letter-spacing: .25px; }
-    .hero h1 { font-size: clamp(52px, 5.1vw, 72px); letter-spacing: -1.8px; line-height: 1.17; }
-    .hero h1 em { letter-spacing: -1.8px; }
-    .hero-intro { font-size: 17px; line-height: 1.8; }
-    .button, .text-link { font-size: 14px; }
-    .hero-caption, .focus-list { font-size: 12px; line-height: 1.7; }
-    .hero-bottom > .mono { font-size: 10px; }
-    .focus-list { gap: 15px; }
-    .focus-list span + span::before { margin-right: 15px; }
-    .system-top .mono { font-size: 10px; letter-spacing: .15px; }
-    .system-art text { letter-spacing: .8px; }
-    .system-art .fine { font-size: 9px; letter-spacing: .3px; }
-    .layer-button { font-size: 11px; padding: 11px 8px; }
-    .system-insight { min-height: 144px; }
-    .insight-title { font-size: 14px; line-height: 1.65; }
-    .insight-copy { font-size: 13px; line-height: 1.75; }
-    .insight-index { font-size: 11px; }
-    .section-heading h2, .about h2 { font-size: 40px; letter-spacing: -1px; line-height: 1.25; }
-    .section-heading > p { font-size: 16px; line-height: 1.8; max-width: 330px; }
-    .work-title h3 { font-size: 24px; letter-spacing: -.4px; line-height: 1.4; }
-    .work-status { font-size: 11px; letter-spacing: 0; line-height: 1.8; }
-    .work-detail p { font-size: 16px; line-height: 1.8; }
-    .stack li { font-size: 11px; line-height: 1.65; padding: 5px 9px; }
-    .work-footnote { font-size: 13px; }
-    .note-meta { font-size: 10px; line-height: 1.6; letter-spacing: .1px; }
-    .note-meta span:last-child { white-space: nowrap; }
-    .note-card h3 { font-size: 23px; line-height: 1.5; letter-spacing: -.5px; }
-    .note-card p { font-size: 16px; line-height: 1.8; }
-    .note-read { font-size: 13px; line-height: 1.8; }
-    .filter { font-size: 13px; min-height: 42px; }
-    .filter-status, .series-note { font-size: 13px; line-height: 1.8; }
-    .series-tags { font-size: 11px; }
-    .art-caption { font-size: 10px; letter-spacing: .3px; }
-    .about-intro { font-size: 16px; line-height: 1.85; }
-    .about-intro .text-emphasis { color: var(--slate-50); }
-    .about-note { font-size: 16px; line-height: 1.8; }
-    .about-name { font-size: 12px; }
-    .principles span { font-size: 11px; line-height: 1.7; }
-    .credentials li { font-size: 15px; grid-template-columns: 105px 1fr; }
-    .credentials li > span:first-child { font-size: 11px; line-height: 1.6; letter-spacing: 0; }
-    .credentials small { font-size: 13px; }
-    .now p:last-child { font-size: 16px; line-height: 1.8; }
-    .about-links { gap: 7px 26px; }
-    .footer-thought { font-size: 13px; line-height: 1.7; }
-    .back-top { font-size: 12px; }
-    .footer-fine { font-size: 10px; }
-    .article-content h2 { font-size: 34px; line-height: 1.35; letter-spacing: -.7px; }
-    .article-content p, .article-content li { font-size: 17px; line-height: 1.8; }
-    .article-content .lead { font-size: 19px; line-height: 1.75; }
-    .article-content h3 { font-size: 22px; line-height: 1.5; }
-    .article-content blockquote { font-size: 24px; line-height: 1.65; }
-    .article-content .article-category { font-size: 11px; }
-    .article-footer p, .share-note { font-size: 12px; }
-    .dialog-top .mono { font-size: 11px; }
-    .menu-toggle { display: none; border: 1px solid var(--ink); background: transparent; padding: 10px 14px; font-size: 14px; min-height: 44px; gap: 16px; align-items: center; }
-    .menu-toggle span { font-size: 21px; line-height: 1; }
-    .connect-strip { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 48px 0; border-bottom: 1px solid var(--line); margin-bottom: 29px; }
-    .connect-strip h2 { font-size: 28px; font-weight: 400; line-height: 1.45; margin: 0 0 8px; letter-spacing: -.5px; }
-    .connect-strip p { font-size: 14px; line-height: 1.8; color: var(--muted); margin: 0; max-width: 620px; }
-    .connect-strip .button { flex-shrink: 0; }
-    @media (min-width: 1500px) {
-      .hero h1 { font-size: 78px; }
-    }
-    @media (max-width: 1080px) {
-      .hero h1 { font-size: 56px; }
-      .hero-grid { gap: 28px; }
-      .section-heading h2, .about h2 { font-size: 35px; }
-      .nav-right { gap: 23px; }
-      .note-meta { flex-wrap: wrap; gap: 6px; }
-    }
-    @media (max-width: 760px) {
-      .hero h1 { font-size: 56px; letter-spacing: -1.2px; }
-      .hero h1 em { letter-spacing: -1.2px; }
-      .hero-eyebrow { font-size: 10px; }
-      .hero-intro { font-size: 17px; }
+    /* ===== Header ===== */
+    .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { font-size: 22px; text-decoration: none; }
+    .brand i { color: var(--accent); font-style: normal; }
+    .bar-right { display: flex; align-items: center; gap: 4px; }
+    .site-nav ul { display: flex; flex-wrap: wrap; gap: 2px; }
+    .site-nav a { display: block; padding: 8px 12px; border-radius: var(--r-sm); text-decoration: none; font-size: 14px; color: var(--muted); }
+    .site-nav a:hover, .site-nav a[aria-current] { background: var(--sc-high); color: var(--ink); }
+    @media (max-width: 860px) {
       .js .menu-toggle { display: inline-flex; }
-      .js .nav-right { display: none; position: absolute; top: 79px; left: 21px; right: 21px; padding: 17px 23px; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 12px 24px #0F172B1A; flex-direction: column; align-items: stretch; gap: 4px; }
-      .js .nav-right.is-open { display: flex; }
-      .js .nav-right > a { font-size: 16px; padding: 12px 0; }
-      .js .nav-right > .nav-github { display: flex; justify-content: space-between; padding: 12px 0; border: 0; }
-      .js .nav-note { display: none; }
-      html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
-      html:not(.js) .nav-right { flex-wrap: wrap; }
-      .system-top .mono { font-size: 10px; }
-      .layer-button { font-size: 11px; }
-      .system-insight { min-height: 128px; }
-      .insight-title { font-size: 14px; }
-      .insight-copy { font-size: 13px; }
-      .hero-bottom { align-items: center; }
-      .hero-bottom > .mono { font-size: 10px; }
-      .focus-list { font-size: 11px; }
-      .section-heading h2, .about h2 { font-size: 34px; }
-      .section-heading > p { font-size: 16px; }
-      .section-label { font-size: 11px; }
-      .work-detail p, .work-footnote { font-size: 16px; }
-      .work-footnote { margin-left: 0; }
-      .work-title h3 { font-size: 25px; }
-      .note-card { display: flex; padding-bottom: 28px; }
-      .note-art { width: 100%; aspect-ratio: 2 / 1; min-height: 0; max-height: 220px; height: auto; margin-bottom: 22px; }
-      .note-art svg { width: 100%; max-width: 100%; }
-      .note-meta { font-size: 11px; justify-content: space-between; gap: 12px; }
-      .note-meta span:last-child { display: inline; }
-      .note-card h3 { font-size: 25px; line-height: 1.5; margin: 14px 0 10px; }
-      .note-card p { font-size: 16px; line-height: 1.8; margin-bottom: 15px; }
-      .note-read { font-size: 13px; }
-      .filter { font-size: 12px; }
-      .series-tags { font-size: 10px; }
-      .credentials li { font-size: 14px; grid-template-columns: 91px 1fr; }
-      .credentials small { font-size: 12px; }
-      .about-intro, .about-note, .now p:last-child { font-size: 16px; }
-      .profile-download { font-size: 13px; }
-      .connect-strip { flex-direction: column; align-items: flex-start; padding: 30px 0 35px; gap: 24px; }
-      .connect-strip h2 { font-size: 25px; }
-      .connect-strip p { font-size: 16px; }
-      .footer-thought { font-size: 13px; }
-      .footer-fine { font-size: 9px; }
-      .article-content h2 { font-size: 30px; }
-      .article-content p, .article-content li { font-size: 16px; }
-      .article-content .lead { font-size: 18px; }
-      .article-footer p { font-size: 12px; }
-    }
-    @media (max-width: 420px) {
-      .hero h1 { font-size: 45px; letter-spacing: -1px; }
-      .hero h1 em { letter-spacing: -1px; }
-      .hero-eyebrow { font-size: 9px; }
-      .hero .button, .hero .text-link { font-size: 13px; }
-      .actions { gap: 22px; }
-      .layer-button { font-size: 10px; }
-      .system-top .mono { font-size: 9px; }
-      .section-heading h2, .about h2 { font-size: 29px; }
-      .work-item { grid-template-columns: 20px 1fr; gap: 14px 12px; }
-      .work-title h3 { font-size: 23px; }
-      .credentials li { grid-template-columns: 1fr; gap: 6px; }
-      .article-content h2 { font-size: 27px; }
-      .article-content blockquote { font-size: 21px; }
-    }
-    @media print {
-      .menu-toggle, .connect-strip, .nav-right { display: none !important; }
-      .hero h1 { font-size: 44px; }
-      .work-detail p, .about-intro, .about-note, .note-card p { font-size: 11px; }
-      .note-card h3 { font-size: 17px; }
-      .credentials li { font-size: 11px; }
-      .credentials small { font-size: 10px; }
-      .now p:last-child { font-size: 11px; }
+      .js .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px clamp(20px, 5vw, 48px) 14px; box-shadow: var(--shadow-2); }
+      .js .site-nav.is-open { display: block; }
+      .js .site-nav ul { flex-direction: column; }
+      .js .site-nav a { padding: 12px; font-size: 16px; }
+      .site-nav ul { padding-bottom: 8px; }
     }
 
-    .experience { border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 70px; }
-    .career-list { border-top: 1px solid var(--line); margin-top: 37px; }
-    .career-item { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding: 27px 0; border-bottom: 1px solid var(--line); }
-    .career-date { font-size: 13px; line-height: 1.9; margin: 0; color: var(--ink); }
-    .career-date span { color: var(--muted); font-size: 12px; }
-    .career-item h3 { font-size: 21px; line-height: 1.5; font-weight: 400; margin: 0 0 5px; }
-    .career-item .career-company { color: var(--accent); font-size: 15px; margin: 0 0 10px; }
-    .career-item p:last-child { color: var(--muted); font-size: 16px; line-height: 1.8; margin: 0; max-width: 770px; }
-    .identity { display: flex; gap: 18px; align-items: center; margin-bottom: 27px; }
-    .identity img { object-fit: cover; border: 1px solid #F8FAFC80; flex-shrink: 0; }
-    .identity .about-name { margin: 0; font-size: 12px; line-height: 1.9; }
-    .writing-links { display: flex; flex-wrap: wrap; gap: 14px 25px; margin: 23px 0 0; font-size: 14px; line-height: 1.8; }
-    .writing-links a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
-    .connect-strip p a { color: var(--ink); text-underline-offset: 4px; }
-    @media (max-width: 1080px) { .career-item { grid-template-columns: 210px 1fr; gap: 30px; } .nav-right { gap: 20px; } }
-    @media (max-width: 760px) { .experience { padding-top: 43px; padding-bottom: 45px; } .career-item { grid-template-columns: 1fr; gap: 13px; padding: 25px 0; } .career-date { font-size: 12px; } .career-date br { display: none; } .career-date span::before { content: ' / '; } .career-item h3 { font-size: 21px; } .identity { gap: 15px; } .identity .about-name { font-size: 11px; } }
-    @media print { .experience { padding: 27px 0; } .career-item { grid-template-columns: 175px 1fr; gap: 20px; padding: 12px 0; break-inside: avoid; } .career-item h3 { font-size: 13px; } .career-item p:last-child, .career-item .career-company, .career-date, .career-date span { font-size: 10px; } .writing-links, .identity { display: none; } }
+    /* ===== Sections ===== */
+    section { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+    section:first-of-type { border-top: 0; }
+    .eyebrow { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; font-weight: 400; letter-spacing: -.5px; }
+    .lede { color: var(--muted); max-width: 62ch; margin-top: 14px; }
+    .head { margin-bottom: clamp(28px, 4vw, 48px); }
 
-    .skills-summary { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
-    .skills-summary h3 { font-size: 16px; font-weight: 400; margin: 0 0 14px; }
-    .skills-summary ul { display: flex; flex-wrap: wrap; list-style: none; gap: 8px; margin: 0; padding: 0; }
-    .skills-summary li { font-size: 12px; line-height: 1.7; padding: 7px 11px; border: 1px solid var(--line); }
-    .note-read { text-decoration: none; }
-    .note-read:hover { text-decoration: underline; text-underline-offset: 4px; }
-    @media (max-width: 760px) { .skills-summary li { font-size: 12px; } }
+    /* ===== About ===== */
+    .about-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
+    .identity { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .identity img { width: 84px; height: 84px; border-radius: var(--r-md); object-fit: cover; background: var(--sc); }
+    .identity p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    h1 { font-size: clamp(38px, 5.6vw, 60px); line-height: 1.08; font-weight: 400; letter-spacing: -1.5px; }
+    .about-lead { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.55; margin-top: 22px; }
+    .about-lead strong { font-weight: 400; color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .about-text p + p { margin-top: 16px; }
+    .about-text p { color: var(--muted); }
+    .about-text p:first-child { color: var(--ink); }
+    /* ===== Path ===== */
+    .flow { display: flex; align-items: stretch; margin-bottom: clamp(32px, 5vw, 52px); }
+    .flow li { position: relative; flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; padding: 20px 10px; background: var(--sc-low); border: 1px solid var(--line); border-radius: var(--r-md); }
+    .flow li + li { margin-left: 34px; }
+    .flow li + li::before { content: ''; position: absolute; right: 100%; top: 50%; width: 34px; border-top: 2px solid var(--outline); }
+    .flow li + li::after { content: ''; position: absolute; right: calc(100% - 1px); top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid var(--outline); border-right: 0; transform: translateX(100%); }
+    .flow li:last-child { border-color: var(--accent); background: var(--sc); }
+    .flow .glyph { color: var(--accent); }
+    .flow svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .flow strong { font-weight: 400; font-size: 16px; margin-top: 6px; }
+    .flow small { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+    .arc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
+    .arc li { position: relative; border-top: 2px solid var(--line); padding-top: 18px; }
+    .arc li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--outline); }
+    .arc li.now { border-top-color: var(--accent); }
+    .arc li.now::before { background: var(--accent); border-color: var(--accent); }
+    .arc .when { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .arc h3 { font-size: 18px; line-height: 1.35; font-weight: 400; margin: 6px 0 4px; }
+    .arc .where { font-size: 14px; color: var(--accent); line-height: 1.4; }
+    .arc p:last-child { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
+    .also { margin-top: clamp(28px, 4vw, 44px); color: var(--muted); font-size: 14.5px; max-width: 70ch; }
+    @media (max-width: 1000px) { .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .flow { flex-direction: column; }
+      .flow li + li { margin-left: 0; margin-top: 30px; }
+      .flow li + li::before { right: auto; left: 50%; top: auto; bottom: 100%; width: 0; height: 30px; border-top: 0; border-left: 2px solid var(--outline); }
+      .flow li + li::after { right: auto; left: calc(50% - 5px); top: auto; bottom: calc(100% - 1px); border: 5px solid transparent; border-top: 7px solid var(--outline); border-bottom: 0; transform: translateY(100%); }
+    }
+    @media (max-width: 640px) {
+      .about-top { grid-template-columns: 1fr; }
+      .arc { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+      .arc li { border-top: 0; padding: 0 0 28px 24px; }
+      .arc li::before { top: 4px; left: -8px; }
+    }
 
-    .brand-mark { object-fit: contain; padding: 0; background: transparent; flex-shrink: 0; }
-    .nav-right { gap: 22px; }
-    .identity { align-items: center; }
-    .identity img { width: 132px; height: 132px; border-radius: 2px; object-fit: cover; object-position: center; }
-    .newsletter { padding-top: 72px; padding-bottom: 76px; border-top: 1px solid var(--line); background: var(--wash); }
-    .newsletter-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 76px; margin-top: 28px; }
-    .newsletter-kicker { color: var(--accent); margin: 0 0 14px; }
-    .newsletter h2 { font-size: clamp(42px, 5vw, 66px); line-height: 1.12; font-weight: 400; letter-spacing: -2px; margin: 0 0 24px; }
-    .newsletter h2 em { color: var(--accent); }
-    .newsletter-intro { font-size: 18px; line-height: 1.75; margin: 0 0 15px; max-width: 500px; }
-    .newsletter-copy { font-size: 14px; line-height: 1.9; color: var(--muted); margin: 0 0 28px; max-width: 500px; }
-    .newsletter-topics > .mono { color: var(--muted); margin: 0 0 13px; }
-    .newsletter-topics > a { display: block; border-top: 1px solid var(--line); padding: 20px 0; text-decoration: none; }
-    .newsletter-topics > a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
-    .newsletter-topics > a > span { color: var(--accent); font-size: 10px; }
-    .newsletter-topics h3 { font-size: 19px; font-weight: 400; line-height: 1.5; margin: 9px 0; }
-    .newsletter-topics p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
-    @media (max-width: 1100px) { .nav-note { display: none; } .nav-right { gap: 14px; } }
-    @media (max-width: 760px) { .newsletter { padding-top: 46px; padding-bottom: 48px; } .newsletter-layout { grid-template-columns: 1fr; gap: 36px; } .identity img { width: 112px; height: 112px; } }
-    @media print { .newsletter { padding: 28px 0; background: transparent; } .newsletter h2 { font-size: 27px; } .newsletter-layout { gap: 25px; } .newsletter .button { display: none; } }
+    /* ===== Open source and papers ===== */
+    .sub { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); background: var(--sc-low); border-radius: var(--r-md); padding: 22px; text-decoration: none; transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
+    a.card:hover { background: var(--sc-high); border-color: var(--outline); }
+    .card h3 { font-size: 18px; line-height: 1.4; font-weight: 400; }
+    .card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .card .meta { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .chip { align-self: flex-start; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--r-xs); padding: 2px 8px; }
+    .repo-block { margin-top: clamp(36px, 5vw, 56px); }
+    .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); column-gap: 40px; }
+    .repos a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .repos a:hover h3 { color: var(--accent); }
+    .repos h3 { font-size: 17px; font-weight: 400; }
+    .repos p { grid-column: 1; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .repos .lang { grid-row: 1; grid-column: 2; font-size: 12.5px; color: var(--muted); }
+    .more-link { margin-top: 18px; display: inline-flex; }
+
+    /* ===== Notes ===== */
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+    .note { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 4px 18px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .note:hover h3 { color: var(--accent); }
+    .note-art { grid-row: 1 / span 3; }
+    .note-art svg { display: block; width: 96px; height: 58px; border-radius: var(--r-xs); }
+    .note .cat { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+    .note h3 { font-size: 17px; line-height: 1.4; font-weight: 400; }
+    .note p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .note-foot { margin-top: 24px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    @media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .note { grid-template-columns: 72px minmax(0, 1fr); gap: 4px 14px; } .note-art svg { width: 72px; height: 44px; } }
+
+    /* ===== Blog ===== */
+    .blog-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
+    .blog-intro h2 em { color: var(--accent); font-style: normal; }
+    .blog-intro p { color: var(--muted); margin-top: 16px; }
+    .blog-intro .button { margin-top: 26px; }
+    .newsletter-topics { display: grid; }
+    .newsletter-topics > .mono { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+    .newsletter-topics .topics-note { color: var(--muted); font-size: 14.5px; line-height: 1.6; margin-bottom: 8px; }
+    .newsletter-topics > a { display: block; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .newsletter-topics > a:hover h3 { color: var(--accent); }
+    .newsletter-topics > a > span:first-child { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .newsletter-topics h3 { font-size: 18px; line-height: 1.4; font-weight: 400; margin: 4px 0; }
+    .newsletter-topics a p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .newsletter-more { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: clamp(16px, 3vw, 32px); }
+    .newsletter-more > .mono, .newsletter-more > .topics-note { grid-column: 1 / -1; }
+    @media (max-width: 860px) { .blog-grid { grid-template-columns: 1fr; } .newsletter-more { grid-template-columns: 1fr; } }
+
+    /* ===== Connect ===== */
+    .connect-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
+    .links a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .links li:last-child a { border-bottom: 1px solid var(--line); }
+    .links a:hover { color: var(--accent); }
+    .links small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+    .links .icon { color: var(--muted); }
+    .links a:hover .icon { color: var(--accent); }
+    form.contact { display: grid; gap: 18px; border: 1px solid var(--line); background: var(--sc-low); border-radius: var(--r-md); padding: clamp(20px, 3vw, 32px); }
+    form.contact h3 { font-size: 20px; font-weight: 400; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 13.5px; color: var(--muted); }
+    .field input, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--sc-highest); border: 0; border-bottom: 2px solid var(--outline); border-radius: var(--r-xs) var(--r-xs) 0 0; padding: 12px 14px; width: 100%; }
+    .field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--accent); }
+    .field textarea { min-height: 130px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .form-note { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .form-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .form-actions .button { border-width: 1px; }
+    @media (max-width: 860px) { .connect-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    /* ===== Footer ===== */
+    footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; align-items: center; }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 860px) { .about-top { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+    @media print { .site-header, .chat, .actions, .theme-toggle, form.contact { display: none !important; } section { padding-block: 24px; } }
 
     .ask-log { flex: 1; min-height: 0; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
     .ask-msg { max-width: 88%; padding: 12px 15px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -645,63 +271,6 @@
     .ask-form input { flex: 1; min-width: 0; border: 0; padding: 17px 18px; font: inherit; font-size: 14px; background: transparent; color: var(--ink); }
     .ask-form button { border: 0; border-left: 1px solid var(--line); background: var(--ink); color: var(--paper); font: inherit; font-size: 12px; padding: 0 22px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
     .ask-form button:disabled { opacity: .55; cursor: wait; }
-
-    /* ===== Material Design 3 layer: tonal surfaces, state layers, elevation, shape capped at 2-3px ===== */
-    :root { --r-xs: 2px; --r-sm: 2px; --r-md: 3px; --r-lg: 3px; --ease: cubic-bezier(.2, 0, 0, 1); --dur-s: 150ms; --dur-m: 250ms; --on-primary:#fff;--primary-container:#CFF3EC;--on-primary-container:#00201C;--secondary-container:#DCE5EE;--on-secondary-container:#0F172B;--outline:#6B7C93;--error:#B3261E;--error-container:#F9DEDC;--on-error-container:#410E0B;
-      --sc-low: color-mix(in srgb, var(--accent) 4%, var(--paper)); --sc: color-mix(in srgb, var(--accent) 7%, var(--paper));
-      --sc-high: color-mix(in srgb, var(--accent) 10%, var(--paper)); --sc-highest: color-mix(in srgb, var(--accent) 13%, var(--paper));
-      --shadow-1: 0 1px 2px rgba(15,23,43,.30), 0 1px 3px 1px rgba(15,23,43,.15);
-      --shadow-2: 0 1px 2px rgba(15,23,43,.30), 0 2px 6px 2px rgba(15,23,43,.15);
-      --shadow-3: 0 1px 3px rgba(15,23,43,.30), 0 4px 8px 3px rgba(15,23,43,.15); }
-    :root[data-theme=dark] { --on-primary:#00201C;--primary-container:#00504A;--on-primary-container:#B8F2E6;--secondary-container:#2B3A55;--on-secondary-container:#E2E8F0;--outline:#8595AD;--error:#F2B8B5;--error-container:#8C1D18;--on-error-container:#F9DEDC; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --on-primary:#00201C;--primary-container:#00504A;--on-primary-container:#B8F2E6;--secondary-container:#2B3A55;--on-secondary-container:#E2E8F0;--outline:#8595AD;--error:#F2B8B5;--error-container:#8C1D18;--on-error-container:#F9DEDC; } }
-    .button,.nav-right>.nav-github,.filter,.theme-toggle,.menu-toggle,.text-link,.note-read,.ask-suggest button,.ask-form button,.close-button,.share-note,.layer-button,.back-top { position: relative; isolation: isolate; border-radius: var(--r-sm); transition: background-color var(--dur-s) var(--ease), box-shadow var(--dur-s) var(--ease), color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
-    .button::after,.nav-right>.nav-github::after,.filter::after,.theme-toggle::after,.menu-toggle::after,.text-link::after,.note-read::after,.ask-suggest button::after,.ask-form button::after,.close-button::after,.share-note::after,.layer-button::after,.back-top::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--dur-s) var(--ease); }
-    .button:hover::after,.nav-right>.nav-github:hover::after,.filter:hover::after,.theme-toggle:hover::after,.menu-toggle:hover::after,.text-link:hover::after,.note-read:hover::after,.ask-suggest button:hover::after,.ask-form button:hover::after,.close-button:hover::after,.share-note:hover::after,.layer-button:hover::after,.back-top:hover::after { opacity: .08; }
-    .button:focus-visible::after,.nav-right>.nav-github:focus-visible::after,.filter:focus-visible::after,.theme-toggle:focus-visible::after,.menu-toggle:focus-visible::after,.text-link:focus-visible::after,.note-read:focus-visible::after,.ask-suggest button:focus-visible::after,.ask-form button:focus-visible::after,.close-button:focus-visible::after,.share-note:focus-visible::after,.layer-button:focus-visible::after,.back-top:focus-visible::after, .button:active::after,.nav-right>.nav-github:active::after,.filter:active::after,.theme-toggle:active::after,.menu-toggle:active::after,.text-link:active::after,.note-read:active::after,.ask-suggest button:active::after,.ask-form button:active::after,.close-button:active::after,.share-note:active::after,.layer-button:active::after,.back-top:active::after { opacity: .10; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    /* filled button */
-    .button { background: var(--accent); color: var(--on-primary); border: 0; min-height: 48px; padding: 0 24px; gap: 12px; font-size: 14px; letter-spacing: .1px; box-shadow: none; }
-    .button:hover { background: var(--accent); box-shadow: var(--shadow-1); }
-    /* outlined button */
-    .nav-right > .nav-github { border: 1px solid var(--outline); color: var(--accent); min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 13px; }
-    /* text button */
-    .text-link { color: var(--accent); min-height: 40px; padding: 0 12px; gap: 8px; font-size: 14px; }
-    .text-link:hover { text-decoration: none; }
-    .about .text-link, .about .text-link:hover { color: var(--teal-400); }
-    /* icon buttons */
-    .theme-toggle { width: 48px; height: 48px; border: 0; color: var(--muted); }
-    .menu-toggle { min-height: 48px; border: 1px solid var(--outline); }
-    .close-button { width: 48px; height: 48px; border: 0; }
-    /* filter chips */
-    .filter { min-height: 36px; padding: 0 14px; font-size: 14px; border: 1px solid var(--outline); color: var(--muted); background: transparent; }
-    .filter[aria-pressed=true] { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
-    .filter:hover:not([aria-pressed=true]) { border-color: var(--outline); }
-    /* assist chips and tags */
-    .stack li { border: 1px solid var(--line); border-radius: var(--r-xs); padding: 4px 10px; font-size: 11px; color: var(--muted); }
-    .principles span { border-radius: var(--r-xs); }
-    .layer-button { border-radius: var(--r-xs); }
-    /* filled card */
-    .note-card { background: var(--sc-low); border-radius: var(--r-md); overflow: hidden; transition: box-shadow var(--dur-m) var(--ease); }
-    .note-card:hover { box-shadow: var(--shadow-1); }
-    .note-art { border: 0; border-radius: 0; }
-    .note-card .note-meta, .note-card h3, .note-card p { padding-left: 20px; padding-right: 20px; }
-    .note-card .note-read { width: calc(100% - 40px); margin: auto 20px 8px; padding: 12px 0; border-top: 1px solid var(--line); min-height: 48px; border-radius: 0; }
-    .note-card .note-read::after { border-radius: 0; }
-    .note-card h3 { margin-top: 13px; }
-    /* list items with state layer */
-    .newsletter-topics > a { margin: 0 -16px; padding: 20px 16px; border-radius: var(--r-md); transition: background-color var(--dur-s) var(--ease); }
-    .newsletter-topics > a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-    .newsletter-topics > a:hover h3 { text-decoration: none; }
-    /* elevation instead of offset shadows */
-    .system { box-shadow: var(--shadow-2); border-radius: var(--r-md); }
-    .identity img { border-radius: var(--r-xs); }
-    /* dialog */
-    dialog { border: 0; border-radius: var(--r-md); background: var(--chat-panel); box-shadow: var(--shadow-3); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
-    dialog::backdrop { background: rgba(15, 23, 43, .32); backdrop-filter: none; }
-    .dialog-top { border-bottom: 0; }
-    .share-note { background: var(--accent); color: var(--on-primary); min-height: 48px; padding: 0 20px; font-size: 14px; border-radius: var(--r-sm); }
-    .share-fallback { border: 0; border-bottom: 2px solid var(--outline); border-radius: var(--r-xs) var(--r-xs) 0 0; background: var(--chat-bot); }
     /* chat: surface container, tonal messages, filled text field, icon button */
     .ask-log { padding: 16px; gap: 8px; }
     .ask-msg { border: 0; border-radius: var(--r-md); max-width: 82%; padding: 10px 16px; font-size: 14px; line-height: 1.65; }
@@ -764,215 +333,181 @@
     .chat .ask-msg.bot { background: var(--chat-bot); color: var(--ink); }
     .chat .ask-msg.user { background: var(--chat-user-bg); color: var(--chat-user-fg); }
     .chat .ask-form input, .chat-panel .ask-form input { background: var(--chat-field); }
-    .newsletter-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-content: start; margin-top: 0; }
-    .newsletter-series > .mono, .newsletter-series > .topics-note { grid-column: 1 / -1; }
-    .newsletter-series > a { margin: 0; }
-    .newsletter-more { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; margin-top: 12px; }
-    .newsletter-more > .mono { grid-column: 1 / -1; }
-    .newsletter-more > a { margin: 0; }
-    @media (max-width: 1000px) { .newsletter-series { grid-template-columns: 1fr; } .newsletter-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 760px) { .newsletter-more { grid-template-columns: 1fr; margin-top: 0; } }
-    /* note content: carousel slides and downloads */
-    .note-slides, .article-content .note-slides { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 2px 12px; margin: 22px 0 6px; max-width: 100%; }
-    .note-slides img { flex: 0 0 auto; height: 260px; width: auto; aspect-ratio: 4 / 5; border-radius: var(--r-xs); scroll-snap-align: start; box-shadow: var(--shadow-1); background: var(--sc-highest); }
-    .article-content .note-download { margin: 0 0 22px; font-size: 14px; }
-    .article-content .note-download a { color: var(--accent); }
-    .article-content .note-tags, .article-content .note-source { font-size: 13px; color: var(--muted); }
-    @media (max-width: 760px) { .note-slides img { height: 200px; } }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://nagarjunr.github.io/#person", "name": "Nagarjun Rajendran", "alternateName": "Nagarjun", "url": "https://nagarjunr.github.io/", "image": "https://nagarjunr.github.io/assets/nagarjun-rajendran.png", "email": "nagarjunrajen@gmail.com", "jobTitle": "Cloud and Technology Solutions Manager, Expert", "worksFor": {"@type": "Organization", "name": "Robert Bosch LLC"}, "description": "Cloud and technology solutions professional with 15 years of experience across software applications, embedded systems, IoT, and cloud architecture. Focused on practical GenAI, technical leadership, and clear decisions for delivery teams.", "knowsAbout": ["IoT solution architecture", "Cloud solution architecture", "Amazon Web Services (AWS)", "Microsoft Azure", "Generative AI (GenAI)", "System design", "Integration architecture", "Technical product ownership", "Technical leadership", "Embedded systems", "Python", "C and C++", "Infrastructure as code", "Customer discovery"], "sameAs": ["https://www.linkedin.com/in/nagarjunr/", "https://github.com/nagarjunr", "https://medium.com/@nagarjunr", "https://nagarjun.beehiiv.com"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "National University of Singapore"}, {"@type": "CollegeOrUniversity", "name": "Anna University, India"}], "memberOf": {"@type": "Organization", "name": "IEEE"}}, {"@type": "ProfilePage", "@id": "https://nagarjunr.github.io/#profile", "url": "https://nagarjunr.github.io/", "name": "Nagarjun Rajendran | IoT Cloud Architecture, GenAI and Technical Leadership", "dateModified": "2026-11-22", "mainEntity": {"@id": "https://nagarjunr.github.io/#person"}, "inLanguage": "en", "hasPart": [{"@type": "DigitalDocument", "name": "Public professional profile", "encodingFormat": "application/pdf", "url": "https://nagarjunr.github.io/assets/nagarjun-rajendran-profile.pdf"}, {"@type": "DigitalDocument", "name": "Plain text professional profile", "encodingFormat": "text/plain", "url": "https://nagarjunr.github.io/assets/nagarjun-rajendran-profile.txt"}]}, {"@type": "WebSite", "@id": "https://nagarjunr.github.io/#website", "url": "https://nagarjunr.github.io/", "name": "Nagarjun. Connected systems. Clear thinking.", "author": {"@id": "https://nagarjunr.github.io/#person"}, "inLanguage": "en"}]}</script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!-- Material Symbols Outlined, Apache License 2.0, https://fonts.google.com/icons --><symbol id="i-arrow-outward" viewBox="0 -960 960 960"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></symbol><symbol id="i-arrow-forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-arrow-down" viewBox="0 -960 960 960"><path d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"/></symbol><symbol id="i-arrow-up" viewBox="0 -960 960 960"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol><symbol id="i-menu" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></symbol><symbol id="i-light-mode" viewBox="0 -960 960 960"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></symbol><symbol id="i-dark-mode" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></symbol><symbol id="i-location" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></symbol><symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></symbol><symbol id="i-chat" viewBox="0 -960 960 960"><path d="M80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></symbol><symbol id="i-send" viewBox="0 -960 960 960"><path d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z"/></symbol></svg>
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="nav wrap">
-      <a class="brand" href="#top" aria-label="Nagarjun, home"><img class="brand-mark" src="assets/silicon-to-systems-icon.png" alt="" width="32" height="32"><span>Nagarjun<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <svg class="icon i-menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><nav class="nav-right" id="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#fieldnotes">Notes</a><a href="#newsletter">Blog</a><a href="#about">About</a><a class="nav-github" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">Connect <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only"> on LinkedIn, opens in a new tab</span></a>
-        <span class="nav-note mono"><svg class="icon pin" aria-hidden="true" focusable="false"><use href="#i-location"/></svg>Chicago area, US</span>
-      </nav><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-dark-mode"/></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-light-mode"/></svg></button>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Nagarjun, back to top">Nagarjun<i>.</i></a>
+      <div class="bar-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#path">Path</a></li>
+            <li><a href="#open-source">Open source</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-dark-mode"/></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-light-mode"/></svg></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span> <svg class="icon i-menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </div>
     </div>
   </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-eyebrow mono">Nagarjun Rajendran / IoT Cloud Solutions Architecture</div>
-      <div class="hero-grid">
-        <div class="hero-animate">
-          <h1 id="hero-title">Connected<br>systems.<br><em>Clear thinking.</em></h1>
-          <p class="hero-intro"><strong class="text-emphasis">Cloud, IoT &amp; GenAI Solution Architect.</strong> Over 15 years I have worked across embedded software, IoT, and cloud. Today I focus on applying AI where it has to work in production.</p>
-          <div class="actions"><a class="button" href="#work">Explore my work <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg></a><a class="text-link profile-download" href="assets/nagarjun-rajendran-profile.pdf" download="nagarjun-rajendran-profile.pdf">Download career profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a></div>
-          <p class="hero-caption">An architect by practice. A learner by habit.</p>
-        </div>
-        <div class="system" aria-label="An interactive view of connected systems">
-          <div class="system-top"><span class="mono">A systems perspective</span><span class="system-live mono">Choose a layer</span></div>
-          <svg class="system-art" viewBox="0 0 480 324" role="img" aria-labelledby="system-title system-desc">
-            <title id="system-title">From the physical world to useful decisions</title><desc id="system-desc">A conceptual system with connected devices, a cloud platform, and applied AI. Choose a layer below to read an architecture principle.</desc>
-            <defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .36 -1 .36 240 0)"><path d="M27 0H0V27" class="gridline" fill="none"/></pattern></defs>
-            <rect x="0" y="0" width="480" height="324" fill="url(#grid)"/>
-            <path d="M68 255 240 317 414 254M68 255V126M414 254V126" fill="none" stroke="#F8FAFC" stroke-opacity=".15"/>
-            <path class="route" d="M125 233V142L240 100 355 142V233L240 275 125 233M240 100V275M125 142 355 233M355 142 125 233"/>
-            <path class="route-active" d="M125 219V150L240 108 355 150V219L240 261 125 219"/>
-            <g class="layer" data-art-layer="ai">
-              <path d="m140 92 100-36 100 36v22l-100 36-100-36z" fill="#1D293D" stroke="#00A6F4" stroke-width="1"/>
-              <path class="active-surface" d="m140 92 100-36 100 36-100 36z" fill="#1D293D" stroke="#00D5BE" stroke-width="1"/>
-              <path d="M240 128v22M140 92l100 36 100-36" fill="none" stroke="#00D5BE" stroke-width="1"/>
-              <text class="layer-title" x="240" y="98" fill="#F8FAFC" text-anchor="middle">APPLIED AI</text>
-              <path d="M349 94h30l14-11" fill="none" stroke="#F8FAFC80" stroke-width=".7"/><text class="fine" x="397" y="82">03</text>
-            </g>
-            <g class="layer" data-art-layer="cloud">
-              <path d="m119 160 121-44 121 44v28l-121 44-121-44z" fill="#1D293D" stroke="#00786F" stroke-width="1"/>
-              <path class="active-surface" d="m119 160 121-44 121 44-121 44z" fill="#1D293D" stroke="#00A6F4" stroke-width="1"/>
-              <path d="M240 204v28M119 160l121 44 121-44" fill="none" stroke="#00A6F4" stroke-width="1"/>
-              <text class="layer-title" x="240" y="166" fill="#F8FAFC" text-anchor="middle">CLOUD PLATFORM</text>
-              <path d="M371 167h18l13-10" fill="none" stroke="#F8FAFC80" stroke-width=".7"/><text class="fine" x="406" y="157">02</text>
-            </g>
-            <g class="layer is-active" data-art-layer="edge">
-              <path d="m99 231 141-51 141 51v20l-141 51-141-51z" fill="#1D293D" stroke="#009689" stroke-width="1"/>
-              <path class="active-surface" d="m99 231 141-51 141 51-141 51z" fill="#00D5BE" stroke="#00D5BE" stroke-width="1"/>
-              <path d="M240 282v20M99 231l141 51 141-51" fill="none" stroke="#00A6F4" stroke-width="1"/>
-              <text class="layer-title" x="240" y="238" fill="#0F172B" text-anchor="middle">DEVICE &amp; EDGE</text>
-              <path d="M88 233H62l-12-11" fill="none" stroke="#F8FAFC80" stroke-width=".7"/><text class="fine" x="28" y="221">01</text>
-            </g>
-            <g aria-hidden="true">
-              <path class="rail" data-flow="1" d="M96 231 116 160"/>
-              <path class="rail" data-flow="1" d="M384 231 364 160"/>
-              <path class="rail" data-flow="2" d="M116 160 138 92"/>
-              <path class="rail" data-flow="2" d="M364 160 342 92"/>
-              <circle class="packet" data-flow="1" r="2.6"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M96 231 116 160" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
-              <circle class="packet" data-flow="1" r="2.6"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M384 231 364 160" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
-              <circle class="packet" data-flow="2" r="2.6"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M116 160 138 92" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
-              <circle class="packet" data-flow="2" r="2.6"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M364 160 342 92" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
-            </g>
-            <g class="device-icon"><path d="m59 147 13-5 13 5v21l-13 5-13-5zm0 0 13 5 13-5m-13 5v21M393 209l11-4 11 4v18l-11 4-11-4zm0 0 11 4 11-4m-11 4v18"/><path d="M65 134q7-8 14 0m-18-5q11-12 22 0M397 197q7-8 14 0" opacity=".65"/></g>
-            <text class="fine" x="20" y="305">PHYSICAL WORLD → USEFUL DECISIONS</text>
-          </svg>
-          <div class="system-controls" aria-label="Choose an architecture layer">
-            <button class="layer-button" data-layer="edge" aria-pressed="true" aria-controls="system-insight">01 / Edge</button><button class="layer-button" data-layer="cloud" aria-pressed="false" aria-controls="system-insight">02 / Cloud</button><button class="layer-button" data-layer="ai" aria-pressed="false" aria-controls="system-insight">03 / Applied AI</button>
+
+  <main>
+    <!-- 1. About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-top">
+          <div>
+            <div class="identity"><img src="assets/nagarjun-rajendran.png" width="84" height="84" alt="Nagarjun Rajendran" decoding="async"><p>Lead Architect, Bosch Digital<br>Chicago area, United States</p></div>
+            <h1 id="about-title">Nagarjun Rajendran</h1>
+            <p class="about-lead">My core is <strong>Technology Solutions Architecture in IoT, Cloud and Applied AI.</strong> Fifteen years, from chip design to production AI systems.</p>
+            <div class="actions">
+              <a class="button" href="#path">See the path <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></a>
+              <a class="button ghost" href="assets/nagarjun-rajendran-profile.pdf" download="nagarjun-rajendran-profile.pdf">Download profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+            </div>
           </div>
-          <div class="system-insight" id="system-insight" aria-live="polite" aria-atomic="true"><span class="insight-index">01</span><div><h2 class="insight-title">Start where the data starts.</h2><p class="insight-copy">Connections fail. Devices drift. Good architecture starts with the physical world and its constraints.</p></div></div>
+          <div class="about-text">
+            <p>I work with customers and teams to understand technical choices and build a path forward. At Robert Bosch LLC in Illinois I am a Cloud and Technology Solutions Manager, Expert, covering IoT and cloud architecture, GenAI use cases, customer education, and proofs of concept.</p>
+            <p>I care about the questions behind a solution. What problem matters? What happens when something fails? Can the people who own it understand how it works?</p>
+            <p>I see technical leadership as creating clarity, supporting experts, and helping others make sound decisions. Right now I am focused on applied AI that has to work in production: scalability, trust, and monitoring.</p>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom"><span class="mono">One connected perspective</span><div class="focus-list"><span>Understand the problem</span><span>Make the tradeoffs clear</span><span>Build for the real world</span></div><a href="#work" class="scroll-cue" aria-label="Scroll to work"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></a></div>
     </section>
-    <section class="work wrap" id="work" aria-labelledby="work-title">
-      <p class="section-label mono"><span>01</span> / Work &amp; exploration</p>
-      <div class="section-heading"><h2 id="work-title">From first principles<br><em>to practical systems.</em></h2><p>Hands-on learning, product thinking, and ideas worth testing. Each starts with a real question.</p></div>
-      <div class="work-list">
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">01</span><div class="work-title"><h3>GenAI for manufacturing launches.<br>From prototype to evidence.</h3><span class="work-status">Technical lead &amp; cloud solutions architect</span></div>
-          <div class="work-detail"><p>I led the architecture of a working GenAI prototype to help manufacturing teams assess production-line readiness, grounding the assistant in structured plant data.</p><p class="work-note"><a class="text-link" href="fieldnotes/ai-job.html">Related note: Give AI a job before you give it a model</a></p><ul class="stack" aria-label="Areas of work"><li>GenAI</li><li>Cloud architecture</li><li>Data grounding</li><li>Technical leadership</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">02</span><div class="work-title"><h3>Connected e-scooters.<br>Architecture beyond the device.</h3><span class="work-status">Azure IoT solution architecture</span></div>
-          <div class="work-detail"><p>I designed an Azure IoT platform for connected e-scooters with capacity for 100K+ devices, defining device-to-cloud communication and security and guiding performance testing.</p><p class="work-note"><a class="text-link" href="fieldnotes/connection.html">Related note: Design for the day the connection fails</a></p><ul class="stack" aria-label="Areas of work"><li>Azure IoT</li><li>Device connectivity</li><li>Security architecture</li><li>Performance testing</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">03</span><div class="work-title"><h3>AquaEasy.<br>From a hypothesis to an IoT product.</h3><span class="work-status">Co-founder / Bosch intrapreneurship</span></div>
-          <div class="work-detail"><p>I co-founded AquaEasy through Bosch’s intrapreneurship programme, led IoT gateway firmware development, and helped take the product from customer discovery to a paying customer.</p><ul class="stack" aria-label="Areas of work"><li>IoT gateway design</li><li>Product validation</li><li>Customer discovery</li><li>Intrapreneurship</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">04</span><div class="work-title"><h3>Azure platform.<br>Governance by design.</h3><span class="work-status">Lead architect / Azure cloud platform</span></div>
-          <div class="work-detail"><p>Lead architect for an enterprise Azure cloud platform. I define the governance model, including policies, role-based access, and tagging standards, and the integration architecture of in-house tools around the platform, so teams can build safely and consistently.</p><ul class="stack" aria-label="Areas of work"><li>Azure</li><li>Policy &amp; RBAC</li><li>Tag governance</li><li>Azure DevOps</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">05</span><div class="work-title"><h3>Cloud strategy.<br>Shaping what comes next.</h3><span class="work-status">Contribution / cloud strategy</span></div>
-          <div class="work-detail"><p>Contributed to the company cloud strategy, helping shape the direction of future digital business initiatives.</p><ul class="stack" aria-label="Areas of work"><li>Cloud strategy</li><li>Emerging technology</li><li>GenAI</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">06</span><div class="work-title"><h3>Cloud platforms.<br>Connected mobility.</h3><span class="work-status">Architecture &amp; technical product ownership</span></div>
-          <div class="work-detail"><p>Cloud solution architecture, partner integrations, and technical product ownership in mobility and logistics. My work connects solution design with delivery teams and business needs, including leading a regional five-person solutions team as Technical Product Owner.</p><ul class="stack" aria-label="Areas of work"><li>AWS</li><li>Azure</li><li>Integration architecture</li><li>Technical product ownership</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">07</span><div class="work-title"><h3>Automotive software.<br>Embedded, tested, automated.</h3><span class="work-status">Embedded software engineer / Continental Automotive, 2015 to 2017</span></div>
-          <div class="work-detail"><p>Built embedded software in C and C++ for automotive control interfaces, including LED control and touch-sensing modules. I introduced the Google Test framework for unit testing and automated module tests in Python, cutting one test run from five hours to 20 minutes.</p><ul class="stack" aria-label="Areas of work"><li>C and C++</li><li>AUTOSAR and OSEK</li><li>Python test automation</li><li>Google Test</li></ul></div>
-        </article>
-        <article class="work-item">
-          <span class="work-index" aria-hidden="true">08</span><div class="work-title"><h3>3D printer firmware.<br>From documentation to over-the-air updates.</h3><span class="work-status">Embedded software engineer / Pirate3D, 2014 to 2015</span></div>
-          <div class="work-detail"><p>Held system-level responsibility for the printer microcontroller firmware. I documented the open-source base, designed a hardware abstraction API in C, added reliable controller-to-CPU communication, and built the over-the-air firmware update mechanism.</p><ul class="stack" aria-label="Areas of work"><li>Embedded C</li><li>Embedded Linux</li><li>UART and SPI</li><li>OTA updates</li></ul></div>
-        </article>
-      </div>
-      <p class="work-footnote">My work spans architecture, hands-on engineering, product thinking, and technical leadership, with a focus on helping teams make clear decisions and deliver useful systems.</p>
-    </section>
-    <section class="experience wrap" id="experience" aria-labelledby="experience-title">
-      <p class="section-label mono"><span>02</span> / Professional journey</p>
-      <div class="section-heading"><h2 id="experience-title">From firmware<br><em>to the cloud.</em></h2><p>The thread through my work has stayed consistent: understand the system, connect the parts, and make it easier for people to build.</p></div>
-      <div class="skills-summary"><h3>Core skills</h3><ul><li>IoT solution architecture</li><li>Cloud solution architecture</li><li>Amazon Web Services (AWS)</li><li>Microsoft Azure</li><li>Generative AI (GenAI)</li><li>System design</li><li>Integration architecture</li><li>Technical product ownership</li><li>Technical leadership</li><li>Embedded systems</li><li>Python</li><li>C and C++</li><li>Infrastructure as code</li><li>Customer discovery</li></ul></div>
-      <div class="career-list">
-        <article class="career-item"><p class="career-date">Jan 2023 to present<br><span>Illinois, United States</span></p><div><h3>Cloud and Technology Solutions Manager, Expert</h3><p class="career-company">Robert Bosch LLC</p><p>Cloud and IoT solution architecture, emerging technology exploration, customer consultation, and technical product ownership. Led a regional five-person solutions team as Technical Product Owner.</p></div></article>
-        <article class="career-item"><p class="career-date">Aug 2017 to Dec 2022<br><span>Singapore</span></p><div><h3>Senior IoT Solutions Architect and Technical Lead</h3><p class="career-company">Robert Bosch South East Asia</p><p>End-to-end IoT and cloud solution architecture, technical leadership, and intrapreneurship. Guided around 20 engineers on a logistics platform and co-founded AquaEasy within Bosch’s intrapreneurship programme.</p></div></article>
-        <article class="career-item"><p class="career-date">Sep 2015 to Aug 2017<br><span>Singapore</span></p><div><h3>Software Engineer</h3><p class="career-company">Continental Automotive</p><p>Automotive embedded software, control interfaces, unit testing frameworks, and test automation using C, C++, and Python. One automation reduced a test workflow from five hours to 20 minutes.</p></div></article>
-        <article class="career-item"><p class="career-date">May 2014 to Aug 2015<br><span>Singapore</span></p><div><h3>Embedded Software Engineer</h3><p class="career-company">Pirate3D</p><p>3D printer firmware, processor-to-controller communication, motion modelling, and over-the-air firmware updates.</p></div></article>
-        <article class="career-item"><p class="career-date">Jul 2013 to Dec 2013<br><span>Singapore</span></p><div><h3>Digital IC Design Intern</h3><p class="career-company">Broadcom</p><p>Automation for integrated circuit verification workflows, regression tests, and engineering reports.</p></div></article>
-        <article class="career-item"><p class="career-date">Nov 2011 to Jun 2012<br><span>Chennai, India</span></p><div><h3>Assistant Systems Engineer, Trainee</h3><p class="career-company">Tata Consultancy Services</p><p>Banking application development using COBOL, DB2, and SQL, with module analysis, development, and documentation responsibilities.</p></div></article>
+
+    <!-- 2. Path: experience and education -->
+    <section id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Experience and education</p>
+          <h2 id="path-title">The Path So Far</h2>
+          <p class="lede">One thread: understand the system, connect the parts. From silicon up to applied AI.</p>
+        </div>
+        <ol class="flow" aria-label="Layers I have worked on, from silicon to applied AI">
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><strong>Silicon</strong><small>chip design, microelectronics</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><rect x="7" y="9" width="5" height="6"/><path d="M15 9h3M15 12h3M15 15h3"/></svg></span><strong>Embedded Software</strong><small>firmware, automotive</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="2"/><path d="M8 9a5.5 5.5 0 0 0 0 8M16 9a5.5 5.5 0 0 1 0 8M5 6a9.5 9.5 0 0 0 0 14M19 6a9.5 9.5 0 0 1 0 14"/></svg></span><strong>IoT</strong><small>connected devices</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><strong>Cloud</strong><small>platforms, governance</small></li>
+            <li><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2.5"/><circle cx="12" cy="12" r="1.5"/><path d="M8 7l3 4M8 17l3-4M13.5 12h2"/></svg></span><strong>Applied AI</strong><small>production GenAI</small></li>
+        </ol>
+        <ol class="arc" aria-label="Education and career in order">
+          <li><p class="when">2007 to 2011 · Education</p><h3>Bachelor’s, Electronics and Communication</h3><p class="where">Anna University, India</p><p>The electronics foundation: analog and digital circuits, signals and systems, communication, microprocessors, and programming. It built the hardware-to-software mindset I still use.</p></li>
+          <li><p class="when">2012 to 2013 · Education</p><h3>Master’s, Microelectronics</h3><p class="where">National University of Singapore</p><p>MSc in Electrical and Computer Engineering: the quantum principles behind silicon transistors, and how chips are designed and manufactured, from digital IC design to VLSI.</p></li>
+          <li><p class="when">Jul to Dec 2013 · Internship</p><h3>IC Design Intern</h3><p class="where">Broadcom, Singapore</p><p>Automated integrated circuit verification: regression tests, workflow scripts, and engineering reports.</p></li>
+          <li><p class="when">2014 to 2015</p><h3>Embedded Software</h3><p class="where">Pirate3D, Singapore</p><p>Owned the 3D printer firmware at system level: a hardware abstraction API in C, reliable controller-to-CPU communication, and an over-the-air update mechanism.</p></li>
+          <li><p class="when">2015 to 2017</p><h3>Automotive Application Software</h3><p class="where">Continental Automotive, Singapore</p><p>C and C++ for LED control and touch-sensing modules. Introduced Google Test and Python test automation, cutting one test run from five hours to 20 minutes.</p></li>
+          <li><p class="when">2017 to 2022</p><h3>IoT Solutions Architecture</h3><p class="where">Robert Bosch South East Asia</p><p>End-to-end IoT and cloud design. Guided around 20 engineers on a logistics platform, architected an Azure IoT platform for 100K+ e-scooters, and co-founded AquaEasy.</p></li>
+          <li><p class="when">2023 to now</p><h3>Cloud Solutions Architecture</h3><p class="where">Robert Bosch LLC, Illinois</p><p>Azure platform governance (policies, access, tagging), cloud strategy input, and technical product ownership of a regional five-person solutions team.</p></li>
+          <li class="now"><p class="when">Now</p><h3>Applied AI</h3><p class="where">Production-grade GenAI</p><p>Technical lead on a GenAI prototype for manufacturing launches. Writing on production agent systems, and the digital twin on this site.</p></li>
+        </ol>
+        <p class="also">Also: Master’s in Management at the University of Illinois Urbana-Champaign (in progress), Startup Acceleration Group at UC Berkeley Haas (2017 to 2018), and a trainee role at Tata Consultancy Services (2011 to 2012).</p>
       </div>
     </section>
-    <section class="fieldnotes wrap" id="fieldnotes" aria-labelledby="notes-title">
-      <p class="section-label mono"><span>03</span> / Notes</p>
-      <div class="section-heading"><h2 id="notes-title">Less noise.<br><em>More useful questions.</em></h2><p>Short notes on the decisions behind the diagrams. Written for people who build, explain, and lead.</p></div>
-      <div class="note-filters" aria-label="Filter notes by topic"><button class="filter" data-filter="all" aria-pressed="true">All notes <span aria-hidden="true">(8)</span></button><button class="filter" data-filter="architecture" aria-pressed="false">Architecture</button><button class="filter" data-filter="ai" aria-pressed="false">Applied AI</button><button class="filter" data-filter="leadership" aria-pressed="false">Leadership</button></div>
-      <div class="notes-grid">
-        <article class="note-card" data-category="architecture">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="m-30 98 210-76 210 76-210 76zM-30 123l210-76 210 76-210 76zM-30 148l210-76 210 76-210 76z"/><path d="M-30 98v50m210 26v50M390 98v50"/></g><path d="m100 93 80-29 80 29v45l-80 29-80-29z" style="fill:var(--art-surface);stroke:var(--art-accent)"/><path d="m100 93 80 29 80-29m-80 29v45" fill="none" style="stroke:var(--art-accent)"/><path d="m137 80 43 15 43-15m-43 15v27" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="180" cy="95" r="5" fill="#009689"/><path d="M180 60V37m-5 5 5-5 5 5" fill="none" stroke="#009689"/><circle cx="78" cy="151" r="3" style="fill:var(--art-accent)"/><circle cx="283" cy="151" r="3" style="fill:var(--art-accent)"/></svg><span class="art-caption">01 / Beyond the happy path</span></div>
-          <div class="note-meta"><span>Architecture in Practice</span><span>2 min read</span></div><h3>Design for the day the connection fails.</h3><p>An IoT system reveals its architecture when the network stops cooperating.</p><a class="note-read" href="fieldnotes/connection.html" data-note="connection" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Design for the day the connection fails</span></a>
-        </article>
-        <article class="note-card" data-category="ai">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="104" r="70"/><circle cx="180" cy="104" r="45"/><path d="M37 104h72m142 0h72M180 14v20m0 140v27"/><path d="m130 54 18 18m64 64 18 18m0-100-18 18m-64 64-18 18"/></g><rect x="151" y="75" width="58" height="58" rx="2" style="fill:var(--art-accent);stroke:var(--art-ink)"/><path d="M165 95h30m-30 9h21m-21 9h26" stroke-width="1.2" style="stroke:var(--art-on-accent)"/><rect x="53" y="93" width="22" height="22" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="296" cy="104" r="11" style="fill:var(--art-ink)"/><path d="m291 104 4 4 7-8" fill="none" stroke-width="1.2" style="stroke:var(--art-on-ink)"/><circle cx="180" cy="34" r="3" fill="#009689"/><circle cx="180" cy="174" r="3" fill="#009689"/></svg><span class="art-caption">02 / Intelligence with a purpose</span></div>
-          <div class="note-meta"><span>Emerging Tech Reality</span><span>2 min read</span></div><h3>Give AI a job before you give it a model.</h3><p>Start with the decision, the evidence, and what a useful answer would change.</p><a class="note-read" href="fieldnotes/ai-job.html" data-note="ai-job" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Give AI a job before you give it a model</span></a>
-        </article>
-        <article class="note-card" data-category="leadership">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M65 160V72h230v88M123 160v-48h114v48M180 72v40"/><path d="M58 153l7 7 7-7m44 0 7 7 7-7m100 0 7 7 7-7m44 0 7 7 7-7"/></g><rect x="154" y="47" width="52" height="36" style="fill:var(--art-ink)"/><path d="M169 65h22m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g style="fill:var(--art-bg);stroke:var(--art-accent)"><circle cx="65" cy="171" r="11"/><circle cx="123" cy="171" r="11"/><circle cx="237" cy="171" r="11"/><circle cx="295" cy="171" r="11"/></g><circle cx="180" cy="112" r="5" fill="#009689"/><path d="M213 61h63m-5-5 5 5-5 5" fill="none" style="stroke:var(--art-accent)"/></svg><span class="art-caption">03 / Clarity creates ownership</span></div>
-          <div class="note-meta"><span>Technical Leadership</span><span>2 min read</span></div><h3>Clarity is part of the architecture.</h3><p>A system needs clear ownership just as much as it needs clear interfaces.</p><a class="note-read" href="fieldnotes/clarity.html" data-note="clarity" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Clarity is part of the architecture</span></a>
-        </article>
-        <article class="note-card" data-category="leadership">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-opacity="1" style="stroke:var(--art-accent)"><circle cx="152" cy="96" r="44"/><circle cx="208" cy="96" r="44"/><circle cx="180" cy="142" r="44"/></g><circle cx="180" cy="112" r="9" style="fill:var(--art-ink)"/><path d="M175 112l4 4 6-8" fill="none" style="stroke:var(--art-on-ink)" stroke-width="1.4"/><circle cx="126" cy="84" r="3" fill="#009689"/><circle cx="234" cy="84" r="3" fill="#009689"/><circle cx="180" cy="168" r="3" fill="#009689"/></svg><span class="art-caption">04 / Safe to speak up</span></div>
-          <div class="note-meta"><span>Leadership learning</span><span>2 min read</span></div><h3>Building effective team cultures.</h3><p>Psychological safety, autonomy, and a personal Leadership Blueprint, in a 10-slide carousel.</p>
-          <a class="note-read" href="fieldnotes/team-cultures.html" data-note="team-cultures" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Building effective team cultures</span></a>
-        </article>
-        <article class="note-card" data-category="leadership">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><rect x="70" y="150" width="52" height="40" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="122" y="126" width="52" height="64" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="174" y="102" width="52" height="88" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="226" y="78" width="52" height="112" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="248" cy="62" r="9" style="fill:var(--art-ink)"/><path d="M248 71v14m-8 14l8-14 8 14" fill="none" stroke-width="1.4" style="stroke:var(--art-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M52 190h256"/></g></svg><span class="art-caption">05 / Leadership without a title</span></div>
-          <div class="note-meta"><span>Leadership learning</span><span>2 min read</span></div><h3>Leadership is a relationship, not a title.</h3><p>What I learned about moving from doing the work to leading it, in a 10-slide carousel.</p>
-          <a class="note-read" href="fieldnotes/leadership-not-a-title.html" data-note="leadership-not-a-title" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Leadership is a relationship, not a title</span></a>
-        </article>
-        <article class="note-card" data-category="architecture">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="105" r="66"/><path d="M180 105L246 105M180 105L227 152M180 105L180 171M180 105L133 152M180 105L114 105M180 105L133 58M180 105L180 39M180 105L227 58"/></g><rect x="237" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="162" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="105" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="49" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="30" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="49" width="18" height="18" style="fill:var(--art-ink)"/><circle cx="180" cy="105" r="15" style="fill:var(--art-accent)"/><path d="M173 105h14m-7-7v14" fill="none" style="stroke:var(--art-on-accent)"/></svg><span class="art-caption">06 / Eight GPUs, one machine</span></div>
-          <div class="note-meta"><span>GPU architecture</span><span>2 min read</span></div><h3>Eight GPUs were never eight times the machine.</h3><p>Why interconnect bandwidth, not teraflops, caps GPU scaling.</p>
-          <a class="note-read" href="fieldnotes/nvlink.html" data-note="nvlink" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Eight GPUs were never eight times the machine</span></a>
-        </article>
-        <article class="note-card" data-category="ai">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M40 170h280M40 170V40"/></g><path d="M52 160L170 62h128" fill="none" stroke-width="1.6" style="stroke:var(--art-accent)"/><path d="M112 138V111" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="112" cy="141" r="5" fill="#009689"/><g style="fill:var(--art-ink)"><rect x="262" y="108" width="40" height="12"/><rect x="262" y="124" width="40" height="12"/><rect x="262" y="140" width="40" height="12"/></g></svg><span class="art-caption">07 / Memory, not math</span></div>
-          <div class="note-meta"><span>LLM inference</span><span>2 min read</span></div><h3>Most people buy GPUs for TFLOPs. That is the wrong number to optimize.</h3><p>LLM inference is memory bound, not compute bound.</p>
-          <a class="note-read" href="fieldnotes/memory-bound.html" data-note="memory-bound" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: Most people buy GPUs for TFLOPs. That is the wrong number to optimize</span></a>
-        </article>
-        <article class="note-card" data-category="leadership">
-          <div class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-dasharray="3 4"><path d="M180 92L110 52M180 92V42M180 92l70-40"/></g><g fill="none" style="stroke:var(--art-accent)"><circle cx="110" cy="46" r="9"/><circle cx="180" cy="34" r="9"/><circle cx="250" cy="46" r="9"/></g><rect x="162" y="92" width="36" height="36" style="fill:var(--art-ink)"/><path d="M172 110h16m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M180 128v26"/></g><path d="M180 150l16 14-16 14-16-14z" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="180" cy="164" r="4" fill="#009689"/></svg><span class="art-caption">08 / No direct reports</span></div>
-          <div class="note-meta"><span>Technical leadership</span><span>2 min read</span></div><h3>You can lead without managing people.</h3><p>Senior technical roles shape how systems are built, without direct reports.</p>
-          <a class="note-read" href="fieldnotes/lead-without-managing.html" data-note="lead-without-managing" aria-haspopup="dialog">Read note <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">: You can lead without managing people</span></a>
-        </article>
+
+    <!-- 3. Open source and papers -->
+    <section id="open-source" aria-labelledby="os-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Open source and papers</p>
+          <h2 id="os-title">Work That Is Public</h2>
+          <p class="lede">Research on safe AI access to industrial systems, plus tools I use and share.</p>
+        </div>
+        <h3 class="sub">Papers</h3>
+        <div class="cards">
+          <a class="card" href="https://github.com/nagarjunr/mcp-industrial-iot-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration</h3><p>Design principles for connecting AI agents to industrial IoT platforms through MCP servers.</p><span class="meta"><span>Reproducibility code on GitHub</span><span>Related: iot-mcp-servers</span></span><span class="sr-only">Opens in a new tab</span></a>
+          <a class="card" href="https://github.com/nagarjunr/mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers</h3><p>Design, retrofit, and measured evaluation of fully offline, locally rooted authorization for agents.</p><span class="meta"><span>Reproducibility code on GitHub</span></span><span class="sr-only">Opens in a new tab</span></a>
+          <a class="card" href="https://github.com/nagarjunr/actuator-mcp-authz-codeocean" target="_blank" rel="noopener noreferrer"><span class="chip">Paper</span><h3>Extending Offline MCP Authorization to Physical Actuation</h3><p>A non-learned safety envelope for industrial relay and digital I/O control.</p><span class="meta"><span>Reproducibility code on GitHub</span></span><span class="sr-only">Opens in a new tab</span></a>
+        </div>
+        <div class="repo-block">
+          <h3 class="sub">Open source</h3>
+          <div class="repos">
+            <a href="https://github.com/nagarjunr/iot-mcp-servers" target="_blank" rel="noopener noreferrer"><h3>iot-mcp-servers</h3><span class="lang">Python</span><p>MCP servers for AWS IoT Core, Azure IoT Hub, Eclipse Ditto, MQTT and Sparkplug B. Read-first, with explicit writes.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/ai-agent-skills" target="_blank" rel="noopener noreferrer"><h3>ai-agent-skills</h3><span class="lang">Python</span><p>Skills for Claude Code and other agents: PDF compression, link extraction, draft review, deep research.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/macos-s3-ui" target="_blank" rel="noopener noreferrer"><h3>macos-s3-ui</h3><span class="lang">Python</span><p>Web-based file browser for S3-compatible object storage.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/developers-guide" target="_blank" rel="noopener noreferrer"><h3>developers-guide</h3><span class="lang">Docs</span><p>Programming, DevOps, cloud and GenAI concepts, written as a working reference.</p><span class="sr-only">Opens in a new tab</span></a>
+            <a href="https://github.com/nagarjunr/automation_scripts" target="_blank" rel="noopener noreferrer"><h3>automation_scripts</h3><span class="lang">Shell</span><p>Useful day-to-day automation scripts.</p><span class="sr-only">Opens in a new tab</span></a>
+          </div>
+          <a class="text-link more-link" href="https://github.com/nagarjunr?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a>
+        </div>
       </div>
-      <p class="filter-status" aria-live="polite" aria-atomic="true">Architecture, applied AI, and leadership. One systems mindset.</p>
-      <p class="series-note">Notes on this site, shaped around three writing themes, with posts that first appeared on LinkedIn.</p>
-      <p class="writing-links"><a href="https://medium.com/@nagarjunr" target="_blank" rel="noopener noreferrer">Read on Medium <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com" target="_blank" rel="noopener noreferrer">Read Silicon to Systems <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></p><div class="series-tags" aria-label="Writing series"><span>#ArchitectureInPractice</span><span>#EmergingTechReality</span><span>#TechnicalLeadershipSeries</span></div>
-      <noscript><div class="no-js">The full notes and layer explorer use JavaScript. The profile below is available without it.</div></noscript>
     </section>
-    <section class="newsletter wrap" id="newsletter" aria-labelledby="newsletter-title">
-      <p class="section-label mono"><span>04</span> / Blog</p>
-      <div class="newsletter-layout">
-        <div><p class="newsletter-kicker mono">The anatomy of scale</p><h2 id="newsletter-title">Silicon<br><em>to Systems.</em></h2><p class="newsletter-intro">My blog connects the decisions inside a chip with the systems we build around it.</p><p class="newsletter-copy">I write about edge AI, cloud architecture, and the engineering behind systems that scale. Each post works through a technical question, the constraints that matter, and what they mean in practice.</p><a class="button" href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer">Read and subscribe <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only"> to Silicon to Systems, opens in a new tab</span></a></div>
+
+    <!-- 4. Notes -->
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Notes</p>
+          <h2 id="notes-title">Short Notes on Decisions Behind the Diagrams</h2>
+          <p class="lede">Architecture, applied AI, and leadership. Two-minute reads, some first shared on LinkedIn.</p>
+        </div>
+        <div class="notes">
+          <a class="note" href="fieldnotes/connection.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="m-30 98 210-76 210 76-210 76zM-30 123l210-76 210 76-210 76zM-30 148l210-76 210 76-210 76z"/><path d="M-30 98v50m210 26v50M390 98v50"/></g><path d="m100 93 80-29 80 29v45l-80 29-80-29z" style="fill:var(--art-surface);stroke:var(--art-accent)"/><path d="m100 93 80 29 80-29m-80 29v45" fill="none" style="stroke:var(--art-accent)"/><path d="m137 80 43 15 43-15m-43 15v27" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="180" cy="95" r="5" fill="#009689"/><path d="M180 60V37m-5 5 5-5 5 5" fill="none" stroke="#009689"/><circle cx="78" cy="151" r="3" style="fill:var(--art-accent)"/><circle cx="283" cy="151" r="3" style="fill:var(--art-accent)"/></svg></span><span class="cat">Architecture in Practice</span><h3>Design for the day the connection fails.</h3><p>An IoT system reveals its architecture when the network stops cooperating.</p></a>
+          <a class="note" href="fieldnotes/ai-job.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width=".8" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="104" r="70"/><circle cx="180" cy="104" r="45"/><path d="M37 104h72m142 0h72M180 14v20m0 140v27"/><path d="m130 54 18 18m64 64 18 18m0-100-18 18m-64 64-18 18"/></g><rect x="151" y="75" width="58" height="58" rx="2" style="fill:var(--art-accent);stroke:var(--art-ink)"/><path d="M165 95h30m-30 9h21m-21 9h26" stroke-width="1.2" style="stroke:var(--art-on-accent)"/><rect x="53" y="93" width="22" height="22" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="296" cy="104" r="11" style="fill:var(--art-ink)"/><path d="m291 104 4 4 7-8" fill="none" stroke-width="1.2" style="stroke:var(--art-on-ink)"/><circle cx="180" cy="34" r="3" fill="#009689"/><circle cx="180" cy="174" r="3" fill="#009689"/></svg></span><span class="cat">Emerging Tech Reality</span><h3>Give AI a job before you give it a model.</h3><p>Start with the decision, the evidence, and what a useful answer would change.</p></a>
+          <a class="note" href="fieldnotes/clarity.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M65 160V72h230v88M123 160v-48h114v48M180 72v40"/><path d="M58 153l7 7 7-7m44 0 7 7 7-7m100 0 7 7 7-7m44 0 7 7 7-7"/></g><rect x="154" y="47" width="52" height="36" style="fill:var(--art-ink)"/><path d="M169 65h22m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g style="fill:var(--art-bg);stroke:var(--art-accent)"><circle cx="65" cy="171" r="11"/><circle cx="123" cy="171" r="11"/><circle cx="237" cy="171" r="11"/><circle cx="295" cy="171" r="11"/></g><circle cx="180" cy="112" r="5" fill="#009689"/><path d="M213 61h63m-5-5 5 5-5 5" fill="none" style="stroke:var(--art-accent)"/></svg></span><span class="cat">Technical Leadership</span><h3>Clarity is part of the architecture.</h3><p>A system needs clear ownership just as much as it needs clear interfaces.</p></a>
+          <a class="note" href="fieldnotes/team-cultures.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-opacity="1" style="stroke:var(--art-accent)"><circle cx="152" cy="96" r="44"/><circle cx="208" cy="96" r="44"/><circle cx="180" cy="142" r="44"/></g><circle cx="180" cy="112" r="9" style="fill:var(--art-ink)"/><path d="M175 112l4 4 6-8" fill="none" style="stroke:var(--art-on-ink)" stroke-width="1.4"/><circle cx="126" cy="84" r="3" fill="#009689"/><circle cx="234" cy="84" r="3" fill="#009689"/><circle cx="180" cy="168" r="3" fill="#009689"/></svg></span><span class="cat">Leadership learning</span><h3>Building effective team cultures.</h3><p>Psychological safety, autonomy, and a personal Leadership Blueprint, in a 10-slide carousel.</p></a>
+          <a class="note" href="fieldnotes/leadership-not-a-title.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><rect x="70" y="150" width="52" height="40" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="122" y="126" width="52" height="64" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="174" y="102" width="52" height="88" style="fill:var(--art-bg);stroke:var(--art-accent)"/><rect x="226" y="78" width="52" height="112" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="248" cy="62" r="9" style="fill:var(--art-ink)"/><path d="M248 71v14m-8 14l8-14 8 14" fill="none" stroke-width="1.4" style="stroke:var(--art-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M52 190h256"/></g></svg></span><span class="cat">Leadership learning</span><h3>Leadership is a relationship, not a title.</h3><p>What I learned about moving from doing the work to leading it, in a 10-slide carousel.</p></a>
+          <a class="note" href="fieldnotes/nvlink.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><circle cx="180" cy="105" r="66"/><path d="M180 105L246 105M180 105L227 152M180 105L180 171M180 105L133 152M180 105L114 105M180 105L133 58M180 105L180 39M180 105L227 58"/></g><rect x="237" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="162" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="143" width="18" height="18" style="fill:var(--art-ink)"/><rect x="105" y="96" width="18" height="18" style="fill:var(--art-ink)"/><rect x="124" y="49" width="18" height="18" style="fill:var(--art-ink)"/><rect x="171" y="30" width="18" height="18" style="fill:var(--art-ink)"/><rect x="218" y="49" width="18" height="18" style="fill:var(--art-ink)"/><circle cx="180" cy="105" r="15" style="fill:var(--art-accent)"/><path d="M173 105h14m-7-7v14" fill="none" style="stroke:var(--art-on-accent)"/></svg></span><span class="cat">GPU architecture</span><h3>Eight GPUs were never eight times the machine.</h3><p>Why interconnect bandwidth, not teraflops, caps GPU scaling.</p></a>
+          <a class="note" href="fieldnotes/memory-bound.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M40 170h280M40 170V40"/></g><path d="M52 160L170 62h128" fill="none" stroke-width="1.6" style="stroke:var(--art-accent)"/><path d="M112 138V111" fill="none" stroke-dasharray="3 3" style="stroke:var(--art-accent)"/><circle cx="112" cy="141" r="5" fill="#009689"/><g style="fill:var(--art-ink)"><rect x="262" y="108" width="40" height="12"/><rect x="262" y="124" width="40" height="12"/><rect x="262" y="140" width="40" height="12"/></g></svg></span><span class="cat">LLM inference</span><h3>Most people buy GPUs for TFLOPs. That is the wrong number to optimize.</h3><p>LLM inference is memory bound, not compute bound.</p></a>
+          <a class="note" href="fieldnotes/lead-without-managing.html"><span class="note-art" aria-hidden="true"><svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid slice"><rect width="360" height="215" style="fill:var(--art-bg)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5" stroke-dasharray="3 4"><path d="M180 92L110 52M180 92V42M180 92l70-40"/></g><g fill="none" style="stroke:var(--art-accent)"><circle cx="110" cy="46" r="9"/><circle cx="180" cy="34" r="9"/><circle cx="250" cy="46" r="9"/></g><rect x="162" y="92" width="36" height="36" style="fill:var(--art-ink)"/><path d="M172 110h16m-6-5 6 5-6 5" fill="none" style="stroke:var(--art-on-ink)"/><g fill="none" stroke-width="1" style="stroke:var(--art-accent);stroke-opacity:.5"><path d="M180 128v26"/></g><path d="M180 150l16 14-16 14-16-14z" style="fill:var(--art-bg);stroke:var(--art-accent)"/><circle cx="180" cy="164" r="4" fill="#009689"/></svg></span><span class="cat">Technical leadership</span><h3>You can lead without managing people.</h3><p>Senior technical roles shape how systems are built, without direct reports.</p></a>
+        </div>
+        <p class="note-foot"><span>More on</span><a class="text-link" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a><a class="text-link" href="https://medium.com/@nagarjunr" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only">, opens in a new tab</span></a></p>
+      </div>
+    </section>
+
+    <!-- 5. Blog -->
+    <section id="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="blog-grid">
+          <div class="blog-intro"><p class="eyebrow">Blog</p><h2 id="blog-title">Silicon <em>to Systems</em></h2><p>My blog connects the decisions inside a chip with the systems we build around it. I write about edge AI, cloud architecture, and the engineering behind systems that scale.</p><a class="button" href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer">Read and subscribe <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only"> to Silicon to Systems, opens in a new tab</span></a></div>
         <!-- blog:series:start --><div class="newsletter-topics newsletter-series"><p class="mono">The Agentic Architecture Arc</p><p class="topics-note">A seven-part series on production agent systems. Parts 1 to 4 are published, with the rest to follow.</p><a href="https://nagarjun.beehiiv.com/p/before-you-build-the-ai-agents-the-eight-layer-production-stack" target="_blank" rel="noopener noreferrer"><span>Part 1 / The map</span><h3>What eight vendors agree on, and where they do not</h3><p>The eight layers a production agent system needs.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-orchestration-patterns-compared" target="_blank" rel="noopener noreferrer"><span>Part 2 / Orchestration</span><h3>Nine patterns, eight vendors, and a decision tree</h3><p>Orchestration patterns, and a decision tree for choosing among them.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/ai-agent-tools-identity-and-policy-compared" target="_blank" rel="noopener noreferrer"><span>Part 3 / Tools and policy</span><h3>Eleven sources and the five checks between an agent and a tool</h3><p>Tools, identity, and policy for production agents.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/what-ai-agents-keep-and-where-their-code-runs" target="_blank" rel="noopener noreferrer"><span>Part 4 / Memory and runtime</span><h3>What agents keep, and where their code runs</h3><p>Memory, context, and runtime isolation across eleven vendor and model entries.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:series:end -->
         <!-- blog:more:start --><div class="newsletter-topics newsletter-more"><p class="mono">More writing</p><a href="https://nagarjun.beehiiv.com/p/why-llm-scaling-doesn-t-work-like-microservice-scaling" target="_blank" rel="noopener noreferrer"><span>Cloud &amp; scale</span><h3>Why LLM scaling does not work like microservice scaling</h3><p>The GPU cold start your Kubernetes autoscaler was never built for.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu" target="_blank" rel="noopener noreferrer"><span>GPU architecture</span><h3>NVIDIA’s NVLink and the myth of the single GPU</h3><p>From 160 GB/s to 1.8 TB/s: how NVIDIA made eight GPUs act like one.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/the-physics-of-memory-why-llms-are-memory-bound-and-not-compute-bound" target="_blank" rel="noopener noreferrer"><span>Memory</span><h3>The physics of memory: why LLMs are memory-bound, not compute-bound</h3><p>Why the limit in LLM serving is memory, not compute.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/p/your-edge-llm-is-waiting-on-memory-not-math" target="_blank" rel="noopener noreferrer"><span>Edge AI</span><h3>Your edge LLM is waiting on memory, not math</h3><p>How speculative decoding trades spare compute for fewer weight reads.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a><a href="https://medium.com/@nagarjunr/internet-of-things-101-an-end-to-end-iot-journey-6d8ea5cfe13c" target="_blank" rel="noopener noreferrer"><span>Medium / 2020</span><h3>Internet of Things 101: an end-to-end IoT journey</h3><p>A Raspberry Pi and GrovePi with Django, MongoDB, and Azure, from collecting data to a web application.</p><span class="sr-only">Read on Medium, opens in a new tab</span></a><a href="https://nagarjun.beehiiv.com/archive" target="_blank" rel="noopener noreferrer"><span>All posts</span><h3>Browse the full archive</h3><p>Every post in Silicon to Systems, on beehiiv.</p><span class="sr-only">Read on Silicon to Systems, opens in a new tab</span></a></div><!-- blog:more:end -->
+        </div>
       </div>
     </section>
-    <section class="about" id="about" aria-labelledby="about-title"><div class="wrap">
-      <p class="section-label mono"><span>05</span> / The person behind the diagrams</p>
-      <div class="about-grid"><div><div class="identity"><img src="assets/nagarjun-rajendran.png" width="132" height="132" alt="Nagarjun Rajendran" loading="lazy" decoding="async"><p class="about-name">Nagarjun Rajendran<br>Based in the Chicago area, United States.</p></div><h2 id="about-title">Curious about<br>technology.<br><em>Grounded in practice.</em></h2><p class="about-note">My core is Technology Solutions Architecture in IoT, Cloud and Applied AI. My wider interests are practical GenAI and technical leadership. I prefer clear explanations, visible tradeoffs, and ideas tested against real constraints.</p><div class="principles" aria-label="Guiding principles"><span>Clarity</span><span>Practicality</span><span>Continuous learning</span></div></div>
-        <div><p class="about-intro">I work with customers and teams to <strong class="text-emphasis">understand technical choices and build a path forward.</strong> I work at Robert Bosch LLC in Illinois as a Cloud and Technology Solutions Manager, Expert. My focus spans IoT and cloud architecture, GenAI use cases, customer education, technology consultation, and proofs of concept.</p><p class="about-intro">I care about the questions behind a solution: What problem matters? What will happen when something fails? Can the people who own it understand how it works? I see technical leadership as creating clarity, supporting experts, and helping others make sound decisions. I also enjoy sharing practical learning and offering peer guidance based on my own technology journey.</p><p class="about-intro">Two habits shape how I work. I listen closely, which helps me uncover patterns and connect the dots in complex situations. I plan carefully and in detail, which brings meaningful insights to the surface and supports data-driven decisions that make a real impact.</p><ul class="credentials"><li><span>Current role</span><span>Robert Bosch LLC<br><small>Cloud and Technology Solutions Manager, Expert</small></span></li><li><span>Master’s</span><span>University of Illinois Urbana-Champaign<br><small>Master’s in Management<br>In progress</small></span></li>
-<li><span>Master’s</span><span>National University of Singapore<br><small>Master of Science, Electrical and Computer Engineering<br>2012 to 2013</small></span></li><li><span>Bachelor’s</span><span>Anna University, India<br><small>Electronics and Communication Engineering<br>2007 to 2011</small></span></li><li><span>Executive education</span><span>UC Berkeley, Haas School of Business<br><small>Startup Acceleration Group, distance learning<br>2017 to 2018</small></span></li><li><span>Community</span><span>IEEE Senior Member</span></li></ul><div class="about-links"><a class="text-link profile-download" id="profile-download" href="assets/nagarjun-rajendran-profile.pdf" download="nagarjun-rajendran-profile.pdf">Download career profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="text-link profile-download" href="assets/nagarjun-rajendran-profile.txt" download="nagarjun-rajendran-profile.txt">Text profile <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="text-link profile-download" href="https://github.com/nagarjunr" target="_blank" rel="noopener noreferrer">Find me on GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a><a class="text-link profile-download" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></div></div>
+
+    <!-- 6. Connect -->
+    <section id="connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Connect</p>
+          <h2 id="connect-title">Good Conversations Build Better Systems</h2>
+          <p class="lede">I’m open to technical interviews, podcast conversations, architecture consulting, mentoring, and study and career guidance.</p>
+        </div>
+        <div class="connect-grid">
+          <ul class="links">
+            <li><a href="https://github.com/nagarjunr" target="_blank" rel="noopener noreferrer"><span>GitHub<small>Code, tools, and research capsules</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>Professional profile and notes</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://nagarjun.beehiiv.com/" target="_blank" rel="noopener noreferrer"><span>Newsletter<small>Silicon to Systems, on beehiiv</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="mailto:nagarjunrajen@gmail.com"><span>Email<small>nagarjunrajen@gmail.com</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-forward"/></svg></a></li>
+          </ul>
+          <form class="contact" id="contact-form" action="mailto:nagarjunrajen@gmail.com" method="post" enctype="text/plain">
+            <h3>Send a Message</h3>
+            <div class="form-row">
+              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+            <div class="form-actions"><button class="button" type="submit">Send message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button><p class="form-note" id="c-note">Opens your email app with the message filled in.</p></div>
+          </form>
+        </div>
       </div>
-      <div class="now"><p class="mono">Still learning. Always improving.</p><p>I continuously learn and keep myself up to date on emerging technology topics. Right now I am focusing on applied AI that has to work in production: scalability, trust, monitoring, and the other practices that are needed today. I also keep returning to continuous improvement in cloud governance, delivery pipelines, and policy automation.</p></div>
-    </div></section>
+    </section>
   </main>
-  <footer class="wrap"><div class="connect-strip"><div><h2>Good conversations build better systems.</h2><p>I’m open to technical interviews, podcast conversations, architecture consulting, mentoring, and study and career guidance. You can also <a href="mailto:nagarjunrajen@gmail.com">email me</a>.</p></div><a class="button" href="https://www.linkedin.com/in/nagarjunr/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"/></svg><span class="sr-only">, opens in a new tab</span></a></div><div class="footer-main"><span class="footer-brand">Nagarjun<span class="brand-dot">.</span></span><span class="footer-thought">Good systems start with better questions.</span><a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></a></div><div class="footer-fine"><span>© <span id="year">2026</span> Nagarjun Rajendran</span><span>Personal perspectives. No employer endorsement.</span></div><div class="palette-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></footer>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© Nagarjun Rajendran. Chicago area, United States.</span>
+      <nav aria-label="Profile files"><a href="assets/nagarjun-rajendran-profile.pdf" download>Profile (PDF)</a><a href="assets/nagarjun-rajendran-profile.txt">Profile (text)</a><a href="profile.json">profile.json</a><a href="llms.txt">llms.txt</a><a href="#top">Back to top</a></nav>
+    </div>
+  </footer>
+
   <div class="chat" id="chat" hidden>
     <div class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
       <div class="chat-head"><div><h2 id="chat-title">Ask Nagarjun</h2></div><button class="chat-close" id="chat-close" type="button" aria-label="Close chat"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
@@ -982,171 +517,41 @@
     </div>
     <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel"><svg class="icon i-chat" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg><span class="fab-label">Ask</span></button>
   </div>
-  <dialog id="note-dialog" aria-labelledby="article-title"><div class="dialog-top"><span class="mono">Nagarjun / Notes</span><button class="close-button" aria-label="Close note" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div><div class="article-content" id="article-content"></div></dialog>
-  <template id="note-connection"><p class="article-category mono">Architecture in practice / 2 min read</p><h2 id="article-title">Design for the day the connection fails.</h2><p class="lead">A sensor sends a reading. A gateway forwards it. A dashboard updates. The demo works. Now disconnect the gateway.</p><p>That small test opens a much more useful architecture conversation. What gets lost? What waits? And what does the person looking at the dashboard believe is happening?</p><h3>Start with the consequence.</h3><p>Before choosing a message broker or a database, ask what a missing reading means. An hourly environmental trend and a time-sensitive equipment alert need different treatment. The consequence of delay should shape the design.</p><p>For a simulated energy monitoring system, I would begin with three questions:</p><ul><li>Can the device keep collecting readings while the network is unavailable?</li><li>How long can it store them, and what happens when that space runs out?</li><li>How will the user distinguish a quiet building from a disconnected sensor?</li></ul><h3>Recovery is part of the design.</h3><p>Restoring the connection is only the beginning. Buffered readings can arrive late or more than once. A useful event needs enough context to explain where it came from and when the measurement happened.</p><p>The receiving system needs a deliberate policy for duplicates, old readings, and gaps. Those choices should follow the business question. A historical energy report and a live operational view may handle the same late event differently.</p><h3>Make uncertainty visible.</h3><p>A dashboard that shows the last reading without its age can look healthy while the system is disconnected. Show when data was measured, when it was received, and whether the source is still communicating.</p><blockquote>The failure path is part of the user experience.</blockquote><p>My preferred starting point is simple: disconnect a device during a prototype, reconnect it, and trace what happens to one reading. That exercise often reveals more than another box on the architecture diagram.</p></template>
-  <template id="note-ai-job"><p class="article-category mono">Emerging tech reality / 2 min read</p><h2 id="article-title">Give AI a job before you give it a model.</h2><p class="lead">“Let us add an AI assistant” is an implementation idea. It still needs a problem worth solving.</p><p>In an IoT setting, there are plenty of things an assistant could say. It could summarize telemetry, explain an anomaly, or suggest an investigation. The useful question is which of those helps someone make a better decision.</p><h3>Name the person and the next action.</h3><p>Consider an energy optimization advisor built around simulated devices. A focused job might be: help a facilities operator identify which unusual consumption pattern deserves investigation first.</p><p>That gives the prototype a practical boundary. It needs evidence about the pattern, enough context to explain why it matters, and a clear way for the operator to check the explanation.</p><h3>Separate evidence from interpretation.</h3><p>Measured consumption, device status, and calculated comparisons should have a traceable source. An AI explanation can help someone understand those facts, but the wording should make assumptions visible.</p><p>I would ask a prototype to distinguish three things:</p><ul><li><strong class="text-emphasis">Observed:</strong> what the available readings show, with the relevant time period.</li><li><strong class="text-emphasis">Inferred:</strong> a possible explanation, with the assumptions behind it.</li><li><strong class="text-emphasis">To verify:</strong> the next check a person could make before acting.</li></ul><h3>Decide how to judge usefulness.</h3><p>Before tuning a prompt, define a few representative situations. Include normal operation, incomplete data, and a case where the evidence does not support a recommendation.</p><p>Then compare the assistant with the existing workflow. Does it help the operator find the issue sooner? Does it point to the right evidence? Does it acknowledge when more information is needed?</p><blockquote>A useful AI prototype has a clear job, a source of evidence, and a way to tell whether it helped.</blockquote><p>The model matters. But those decisions make the model choice a more grounded conversation.</p></template>
-  <template id="note-clarity"><p class="article-category mono">Technical leadership / 2 min read</p><h2 id="article-title">Clarity is part of the architecture.</h2><p class="lead">A diagram can show every component and still leave a team unsure who makes the next decision.</p><p>That uncertainty becomes visible at the boundaries. The platform team assumes the application team owns an alert. The application team assumes the device team validates the data. Each local assumption sounds reasonable. The whole system has a gap.</p><h3>Describe the decision, not just the component.</h3><p>When discussing an interface, I find it useful to ask who owns its meaning. Who decides whether a message is valid? Who changes the schema? Who is responsible when a reading arrives but cannot be used?</p><p>A named service owner helps. A shared understanding of the decisions that owner can make helps more.</p><h3>Leave a short record.</h3><p>An architecture decision does not need a long document. A concise record can capture:</p><ul><li>The problem and the constraints that matter.</li><li>The options considered and why one was chosen.</li><li>The tradeoff being accepted.</li><li>The owner and the condition that would trigger a review.</li></ul><p>This gives the next person a reason they can inspect. It also gives the team permission to revisit a decision when its assumptions change.</p><h3>Make room for others to act.</h3><p>Technical leadership is not limited to a management role. It can mean reducing ambiguity so someone else can move forward with confidence.</p><p>That might be a clear handoff between teams, a smaller proof of concept, or an explicit boundary for a decision. The goal is to help people make progress without waiting for every detail to return to the same person.</p><blockquote>Clarity is something a team can build and maintain.</blockquote><p>For me, that is part of systems thinking. The people who build and operate a system are part of the architecture conversation.</p></template>
-  <template id="note-team-cultures"><p class="article-category mono">Leadership learning / 2 min read</p><h2 id="article-title">Building effective team cultures.</h2><p class="lead">This is part 2 of 2 of what I learned in the Leadership module at Gies College of Business, University of Illinois Urbana-Champaign. Part 1, Developing as a Leader, is also in these notes.</p><p>I used to think trust on a team came down to fixed character traits. A leadership module, Leading Teams: Building Effective Team Cultures, at UIUC changed that for me. Trust can grow when I adapt how I show up and give others the space to build it over time.</p><p>Here are my learnings from the second half of the course, Building Effective Team Cultures, in a 10-slide carousel. It starts with Amy Edmondson's hospital research, where the best performing teams reported more mistakes than the weaker ones, because they felt safe saying so. After that it covers Schein's view that culture is more than what you can see, how a leader builds psychological safety, autonomy versus control, meaningful work and job crafting, burnout, and moving from knowing to learning while making room for creativity.</p><div class="note-slides" role="group" aria-label="Carousel slides, scroll sideways" tabindex="0"><img src="assets/linkedin/leadership-part2-slide-01.jpg" width="600" height="750" alt="Slide 1 of 10: Building Effective Team Cultures" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-02.jpg" width="600" height="750" alt="Slide 2 of 10: Culture is more than what you can see" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-03.jpg" width="600" height="750" alt="Slide 3 of 10: Psychological safety changes what gets said" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-04.jpg" width="600" height="750" alt="Slide 4 of 10: How a leader builds psychological safety" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-05.jpg" width="600" height="750" alt="Slide 5 of 10: Autonomy beats control" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-06.jpg" width="600" height="750" alt="Slide 6 of 10: Meaningful work and job crafting" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-07.jpg" width="600" height="750" alt="Slide 7 of 10: Burnout is a leadership issue" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-08.jpg" width="600" height="750" alt="Slide 8 of 10: From knowing to learning" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-09.jpg" width="600" height="750" alt="Slide 9 of 10: Make room for creativity" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part2-slide-10.jpg" width="600" height="750" alt="Slide 10 of 10: Write your Leadership Blueprint" loading="lazy" decoding="async"></div><p class="note-download"><a href="assets/linkedin/building-effective-team-cultures.pdf" download>Download the carousel (PDF)</a></p><p>The last slide is my Leadership Blueprint, including the practice I am committing to. What is one practice you would put in your own blueprint? I would love to hear.</p><p>The course is <a href="https://www.coursera.org/learn/leading-teams-building-effective-team-cultures" target="_blank" rel="noopener noreferrer">Leading Teams: Building Effective Team Cultures</a> on Coursera. Thanks again to Elizabeth A. Luckman, Kari Keating and Denise Lewin Loyd for teaching it. The weekly logbooks and the final Blueprint turned the ideas into practices I can actually use.</p><p class="note-tags">#PsychologicalSafety #TeamCulture #Leadership #LearningCulture</p><p class="note-source">Originally shared on <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7516243931647488000/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></template>
-  <template id="note-leadership-not-a-title"><p class="article-category mono">Leadership learning / 2 min read</p><h2 id="article-title">Leadership is a relationship, not a title.</h2><p class="lead">For a long time I believed I needed the right title before I could influence anyone.</p><p>That belief has been changing over the last two years, mostly through self-discovery and conversations with mentors and coaches.</p><p>Nowadays I share what I learn about tech and soft skills, and anyone can pick what is useful and ignore the rest. Nobody assigned me that. A recent course at Gies College of Business, University of Illinois Urbana-Champaign, Leading Teams, made this clearer to me.</p><p>I turned the first half of the course, Developing as a Leader, into a 10-slide carousel. It is for anyone moving from doing the work to leading it. It covers leadership as a relationship and not a title, self-awareness, biases like anchoring and availability, emotional intelligence and trust, negotiating on interests instead of positions, and the three Cs (curiosity, courage, commitment) along with six traits of inclusive leaders.</p><div class="note-slides" role="group" aria-label="Carousel slides, scroll sideways" tabindex="0"><img src="assets/linkedin/leadership-part1-slide-01.jpg" width="600" height="750" alt="Slide 1 of 10: Developing as a Leader" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-02.jpg" width="600" height="750" alt="Slide 2 of 10: Leadership is relational, not a title" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-03.jpg" width="600" height="750" alt="Slide 3 of 10: Leader identity comes first" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-04.jpg" width="600" height="750" alt="Slide 4 of 10: Self-awareness has two halves" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-05.jpg" width="600" height="750" alt="Slide 5 of 10: Know your biases" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-06.jpg" width="600" height="750" alt="Slide 6 of 10: Emotional intelligence" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-07.jpg" width="600" height="750" alt="Slide 7 of 10: Trust has three parts" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-08.jpg" width="600" height="750" alt="Slide 8 of 10: Disagree well: interests, not positions" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-09.jpg" width="600" height="750" alt="Slide 9 of 10: Three Cs and six inclusive traits" loading="lazy" decoding="async"><img src="assets/linkedin/leadership-part1-slide-10.jpg" width="600" height="750" alt="Slide 10 of 10: My biggest shift" loading="lazy" decoding="async"></div><p class="note-download"><a href="assets/linkedin/developing-as-a-leader.pdf" download>Download the carousel (PDF)</a></p><p>Which of these do you wish you had learned earlier? I would love to hear.</p><p>The course is Leading Teams: Developing as a Leader on Coursera. Thanks to Elizabeth A. Luckman, Kari Keating and Denise Lewin Loyd for teaching it. The videos, readings and weekly reflections let me test the ideas against my own work.</p><p class="note-tags">#Leadership #SelfAwareness #EmotionalIntelligence #LeadingTeams</p><p class="note-source">Originally shared on <a href="https://www.linkedin.com/feed/update/urn:li:activity:7513728321524797440/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></template>
-  <template id="note-nvlink"><p class="article-category mono">GPU architecture / 2 min read</p><h2 id="article-title">Eight GPUs were never eight times the machine.</h2><p class="lead">Buy eight GPUs, get eight times the compute. That math only works if they never have to talk to each other.</p><p>I just published the deep dive of <a href="https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu" target="_blank" rel="noopener noreferrer">Silicon to Systems: The Anatomy of Scale</a>, and it goes one level below the memory wall I wrote about earlier: the physics of what happens between GPUs, not inside them.</p><h3>Here is why it matters.</h3><ul><li><strong>The naive assumption breaks immediately.</strong> Training is not embarrassingly parallel. Every step requires gradient sync, activation exchange, or both. The moment GPUs communicate, your speedup is capped by interconnect bandwidth, not teraflops.</li><li><strong>PCIe was never built for this.</strong> Even its best case peer-to-peer transfers hit only 75 to 90 percent of an already modest theoretical bandwidth, and that number drops further the moment multiple GPUs contend for the same bus.</li><li><strong>NVLink closes the gap by an order of magnitude.</strong> From 160 GB/s at its first generation to 1.8 TB/s per GPU today, roughly 14 times a PCIe Gen5 link. NVSwitch turns that into a fabric where every GPU reaches every other GPU at full bandwidth, no CPU in the path.</li><li><strong>The cliff still exists.</strong> Cross a rack boundary onto InfiniBand and bandwidth drops roughly 18x. That single number decides which parallelism strategy your model can even use.</li></ul><blockquote>Architect's take: eight GPUs were never eight times the machine. They are one machine, if the fabric between them lets them act like one.</blockquote><p>Read the full issue: <a href="https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu" target="_blank" rel="noopener noreferrer">NVIDIA’s NVLink and the Myth of the Single GPU</a>.</p><p class="note-source">Originally shared on <a href="https://www.linkedin.com/feed/update/urn:li:activity:7495105930448089089/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></template>
-  <template id="note-memory-bound"><p class="article-category mono">LLM inference / 2 min read</p><h2 id="article-title">Most people buy GPUs for TFLOPs. That is the wrong number to optimize.</h2><p class="lead">I just published the deep dive of Silicon to Systems: The Anatomy of Scale, and it starts with an uncomfortable truth about LLM inference: your GPU’s tensor cores spend most of their time starved, not computing.</p><h3>Here is why.</h3><ul><li><strong>The energy tax.</strong> Fetching a weight from HBM costs about 35x more energy than the math operation itself. Compute is cheap. Moving data is where the power goes.</li><li><strong>The roofline reality.</strong> At batch=1 decode, an H100 operates at about 1 FLOP/byte, roughly 295x below its actual ceiling. You are not compute bound. You are memory bound, every single token.</li><li><strong>The capacity wall.</strong> A single Llama-3 70B request at 128K context needs about 40 GB just for the KV cache, before you have loaded a single model weight.</li></ul><p>This is the physics that governs your inference cost, your latency SLAs, and why "faster" hardware does not always mean faster tokens.</p><p>In this issue I break down the Energy Tax, the Roofline Model, the KV Cache math, the HBM4 roadmap, and the three software techniques (quantization, FlashAttention, speculative decoding) that actually move the needle.</p><p>Read the full issue: <a href="https://nagarjun.beehiiv.com/p/the-physics-of-memory-why-llms-are-memory-bound-and-not-compute-bound" target="_blank" rel="noopener noreferrer">The Physics of Memory: Why LLMs are Memory-Bound (and Not Compute-Bound)</a>.</p><p class="note-source">Originally shared on <a href="https://www.linkedin.com/feed/update/urn:li:activity:7487617222744616961/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></template>
-  <template id="note-lead-without-managing"><p class="article-category mono">Technical leadership / 2 min read</p><h2 id="article-title">You can lead without managing people.</h2><p class="lead">Nobody told me that my biggest leadership moment would be saying "no" in a meeting where I had zero authority.</p><p>Senior technical roles get misunderstood often. People assume leadership means direct reports and performance reviews. It does not always work that way.</p><p>In my role, leadership looks different:</p><ul><li>Owning architecture decisions when no one else will.</li><li>Saying no to designs that will not scale, even when they are the easier choice.</li><li>Helping teams think through tradeoffs instead of handing them solutions.</li><li>Being the escalation point when problems cross boundaries and no one knows who should fix them.</li></ul><p>No direct reports. Still plenty of responsibility.</p><p>This kind of leadership is quiet. You are not in the spotlight. But over time, it shapes how systems are built and how teams work together. Especially in complex environments where decisions ripple across multiple projects.</p><p>If you are an individual contributor in a technical role, how do you think about leadership? What does it look like for you?</p><p class="note-source">Originally shared on <a href="https://www.linkedin.com/feed/update/urn:li:activity:7417417312011591680/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></template>
+
   <script>
     (() => {
       'use strict';
       document.documentElement.classList.add('js');
-      const menuToggle = document.querySelector('.menu-toggle');
-      const siteNav = document.getElementById('site-nav');
-      function closeMenu() {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        siteNav.classList.remove('is-open');
-      }
-      menuToggle.addEventListener('click', () => {
-        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-        menuToggle.setAttribute('aria-expanded', String(!expanded));
-        siteNav.classList.toggle('is-open', !expanded);
-      });
-      siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-          closeMenu();
-          menuToggle.focus();
-        }
-      });
-      document.addEventListener('click', event => {
-        if (!siteNav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
-      });
-      const layerContent = {
-        edge: ['01', 'Start where the data starts.', 'Connections fail. Devices drift. Good architecture starts with the physical world and its constraints.'],
-        cloud: ['02', 'Build a platform people can operate.', 'Make data flow, ownership, and recovery visible. A cloud platform needs a clear operating model as much as a clear diagram.'],
-        ai: ['03', 'Turn context into a useful next step.', 'Give AI a specific job, trace its evidence, and monitor it in production. Make uncertainty visible before asking someone to act.']
-      };
-      const layerOrder = ['edge', 'cloud', 'ai'];
-      const systemCard = document.querySelector('.system');
-      const insightBox = document.querySelector('.system-insight > div:last-child');
-      let currentLayer = 'edge';
-      function setLayer(key) {
-        if (key === currentLayer) return;
-        currentLayer = key;
-        const level = layerOrder.indexOf(key);
-        document.querySelectorAll('[data-layer]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.layer === key)));
-        document.querySelectorAll('[data-art-layer]').forEach(item => item.classList.toggle('is-active', item.dataset.artLayer === key));
-        document.querySelectorAll('[data-flow]').forEach(item => item.classList.toggle('is-lit', Number(item.dataset.flow) <= level));
-        const [number, title, copy] = layerContent[key];
-        document.querySelector('.insight-index').textContent = number;
-        document.querySelector('.insight-title').textContent = title;
-        document.querySelector('.insight-copy').textContent = copy;
-        insightBox.classList.remove('insight-swap');
-        void insightBox.offsetWidth;
-        insightBox.classList.add('insight-swap');
-      }
-      let autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let paused = false;
-      document.querySelectorAll('[data-layer]').forEach(button => {
-        button.addEventListener('click', () => { autoplay = false; setLayer(button.dataset.layer); });
-      });
-      ['mouseenter', 'focusin'].forEach(type => systemCard.addEventListener(type, () => { paused = true; }));
-      ['mouseleave', 'focusout'].forEach(type => systemCard.addEventListener(type, () => { paused = false; }));
-      setInterval(() => {
-        if (!autoplay || paused || document.hidden) return;
-        setLayer(layerOrder[(layerOrder.indexOf(currentLayer) + 1) % layerOrder.length]);
-      }, 5000);
-      document.querySelectorAll('[data-filter]').forEach(button => {
-        button.addEventListener('click', () => {
-          const category = button.dataset.filter;
-          let count = 0;
-          document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-          document.querySelectorAll('.note-card').forEach(card => {
-            card.hidden = category !== 'all' && card.dataset.category !== category;
-            if (!card.hidden) count++;
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      const setMenu = (open) => { toggle.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
+      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+      // Highlight the section in view
+      const links = [...nav.querySelectorAll('a')];
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            links.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
           });
-          document.querySelector('.filter-status').textContent = category === 'all' ? 'Architecture, applied AI, and leadership. One systems mindset.' : `Showing ${count} note in ${button.textContent.trim()}.`;
-        });
-      });
-      const dialog = document.getElementById('note-dialog');
-      const article = document.getElementById('article-content');
-      const validNotes = ['connection', 'ai-job', 'clarity', 'team-cultures', 'leadership-not-a-title', 'nvlink', 'memory-bound', 'lead-without-managing'];
-      let lastTrigger = null;
-      let hashOpened = false;
-      let previousHash = '';
-      function openNote(key, updateHash = true, trigger = null) {
-        if (!validNotes.includes(key)) return;
-        lastTrigger = trigger || lastTrigger;
-        const template = document.getElementById('note-' + key);
-        article.replaceChildren(template.content.cloneNode(true));
-        const footer = document.createElement('div');
-        footer.className = 'article-footer';
-        const credit = document.createElement('p');
-        credit.textContent = 'A note on the questions behind the diagrams.';
-        const share = document.createElement('button');
-        share.className = 'share-note';
-        share.textContent = 'Copy note link';
-        share.addEventListener('click', async () => {
-          const url = new URL('fieldnotes/' + key + '.html', location.href);
-          try {
-            if (location.protocol === 'file:') throw new Error('Local file');
-            await navigator.clipboard.writeText(url.href);
-            share.textContent = 'Link copied';
-          } catch {
-            let fallback = article.querySelector('.share-fallback');
-            if (!fallback) {
-              fallback = document.createElement('input');
-              fallback.type = 'text';
-              fallback.readOnly = true;
-              fallback.className = 'share-fallback';
-              fallback.setAttribute('aria-label', location.protocol === 'file:' ? 'Local note address. Share the HTML file to let others read it.' : 'Note link. Select and copy this address.');
-              article.append(fallback);
-            }
-            fallback.value = url.href;
-            fallback.focus();
-            fallback.select();
-            share.textContent = location.protocol === 'file:' ? 'Local file address' : 'Select link below';
-          }
-        });
-        footer.append(credit, share);
-        article.append(footer);
-        if (!dialog.open) {
-          previousHash = location.hash.startsWith('#note/') ? '#fieldnotes' : location.hash;
-          dialog.showModal();
-          document.body.classList.add('modal-open');
-        }
-        dialog.scrollTop = 0;
-        if (updateHash) {
-          history.pushState({note: key}, '', '#note/' + key);
-          hashOpened = true;
-        }
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('main > section[id]').forEach((s) => io.observe(s));
       }
-      function closeNote() {
-        if (dialog.open) dialog.close();
-      }
-      dialog.addEventListener('close', () => {
-        document.body.classList.remove('modal-open');
-        if (location.hash.startsWith('#note/')) {
-          if (hashOpened) history.back();
-          else history.replaceState(null, '', previousHash || '#fieldnotes');
-        }
-        hashOpened = false;
-        if (lastTrigger) lastTrigger.focus({preventScroll:true});
+
+      // Contact form: compose an email in the visitor's mail app
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = new FormData(form);
+        const subject = 'Message from ' + d.get('name') + ' via nagarjunr.github.io';
+        const body = d.get('message') + '\n\n' + d.get('name') + '\n' + d.get('email');
+        window.location.href = 'mailto:nagarjunrajen@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        document.getElementById('c-note').textContent = 'If nothing opened, email nagarjunrajen@gmail.com directly.';
       });
-      dialog.querySelector('.close-button').addEventListener('click', closeNote);
-      dialog.addEventListener('click', event => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeNote();
-      });
-      document.querySelectorAll('[data-note]').forEach(button => button.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openNote(button.dataset.note, true, button);
-      }));
-      function syncHash() {
-        const key = location.hash.startsWith('#note/') ? location.hash.slice(6) : '';
-        if (validNotes.includes(key)) openNote(key, false);
-        else if (dialog.open) closeNote();
-      }
-      window.addEventListener('hashchange', syncHash);
-      document.getElementById('year').textContent = String(new Date().getFullYear());
-      syncHash();
+
     })();
   </script>
   <script>
