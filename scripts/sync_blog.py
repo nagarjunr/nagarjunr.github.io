@@ -98,7 +98,7 @@ def render_twin(text: str) -> str:
     s = DATA['series']
     n = len(s['parts'])
     state = f'parts 1 to {n} are published' if n < s['total'] else 'all parts are published'
-    arc = f'the Agentic Architecture Arc ({s["intro"]}; {state}: {join([p["twin"] for p in s["parts"]])})'
+    arc = f'the Agentic Architecture Arc ({s["intro"]}; {state}: ' + '; '.join(f'part {i} is {p["twin"]}' for i, p in enumerate(s['parts'], 1)) + ')'
     posts = [p.get('twin_title', p['title']) for p in DATA['more'] if p.get('twin') is not False and p.get('llms') is not False]
     posts += [p.get('twin_title', p['title']) for p in DATA['more'] if p.get('llms') is False and p.get('twin') is not False]
     bullet = ('- Blog Silicon to Systems, published as a newsletter on beehiiv (subtitle: The Anatomy of Scale) on edge AI, '
