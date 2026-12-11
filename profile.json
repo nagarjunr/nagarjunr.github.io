@@ -242,20 +242,14 @@
   "publications": [
     {
       "name": "MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration",
-      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
-      "url": "https://github.com/nagarjunr/mcp-industrial-iot-codeocean",
       "summary": "Design principles for connecting AI agents to industrial IoT platforms through MCP servers."
     },
     {
       "name": "Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation",
-      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
-      "url": "https://github.com/nagarjunr/mcp-authz-codeocean",
       "summary": "Fully offline, locally rooted authorization for AI agents on industrial MCP servers."
     },
     {
       "name": "Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control",
-      "publisher": "Code Ocean reproducibility capsule, code on GitHub",
-      "url": "https://github.com/nagarjunr/actuator-mcp-authz-codeocean",
       "summary": "A non-learned safety envelope and offline authorization for MCP servers that control industrial relays."
     },
     {

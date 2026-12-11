@@ -11,9 +11,9 @@
 
 ## Projects and Papers
 
-- [MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration](https://github.com/nagarjunr/mcp-industrial-iot-codeocean): Design principles for connecting AI agents to industrial IoT platforms through MCP servers. Code on GitHub.
-- [Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation](https://github.com/nagarjunr/mcp-authz-codeocean): Fully offline, locally rooted authorization for AI agents on industrial MCP servers. Code on GitHub.
-- [Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control](https://github.com/nagarjunr/actuator-mcp-authz-codeocean): A non-learned safety envelope and offline authorization for MCP servers that control industrial relays. Code on GitHub.
+- MCP for Industrial IoT: Design Principles for Safe, Vendor-Neutral AI-to-OT Integration: Design principles for connecting AI agents to industrial IoT platforms through MCP servers.
+- Control-Plane-Optional Authorization for AI Agents on Industrial MCP Servers: Design, Retrofit, and Measured Evaluation: Fully offline, locally rooted authorization for AI agents on industrial MCP servers.
+- Extending Offline MCP Authorization to Physical Actuation: A Non-Learned Safety Envelope for Industrial Relay and Digital I/O Control: A non-learned safety envelope and offline authorization for MCP servers that control industrial relays.
 - [eclipse-ditto-mcp-server](https://pypi.org/project/eclipse-ditto-mcp-server/): Eclipse Ditto digital twins, including Bosch IoT Things and other Ditto-based deployments. MCP server on PyPI.
 - [mqtt5-mcp-server](https://pypi.org/project/mqtt5-mcp-server/): MQTT 5.0 with any broker. MCP server on PyPI.
 - [aws-iot-core-mcp-server](https://pypi.org/project/aws-iot-core-mcp-server/): AWS IoT Core: device registry, shadows, jobs, rules, and messaging. MCP server on PyPI.
@@ -32,6 +32,7 @@
 - [Agentic Architecture Arc, Part 2](https://nagarjun.beehiiv.com/p/ai-agent-orchestration-patterns-compared): orchestration patterns and a decision tree.
 - [Agentic Architecture Arc, Part 3](https://nagarjun.beehiiv.com/p/ai-agent-tools-identity-and-policy-compared): tools, identity, and policy for production agents.
 - [Agentic Architecture Arc, Part 4](https://nagarjun.beehiiv.com/p/what-ai-agents-keep-and-where-their-code-runs): memory, context, and runtime isolation for production agents.
+- [Agentic Architecture Arc, Part 5](https://nagarjun.beehiiv.com/p/when-is-an-ai-agent-reliable-enough-to-run-unattended): recovering after a lost reply, verifying what changed, and counting what it cost.
 - [Why LLM scaling does not work like microservice scaling](https://nagarjun.beehiiv.com/p/why-llm-scaling-doesn-t-work-like-microservice-scaling)
 - [NVIDIA NVLink and the myth of the single GPU](https://nagarjun.beehiiv.com/p/nvidia-s-nvlink-and-the-myth-of-the-single-gpu)
 - [The physics of memory](https://nagarjun.beehiiv.com/p/the-physics-of-memory-why-llms-are-memory-bound-and-not-compute-bound)
