@@ -43,6 +43,22 @@
         "url": "https://nagarjun.beehiiv.com/p/when-is-an-ai-agent-reliable-enough-to-run-unattended",
         "llms": "recovering after a lost reply, verifying what changed, and counting what it cost.",
         "twin": "how to recover after a lost reply, verify what changed, and count what it cost"
+      },
+      {
+        "label": "Edge Agents",
+        "title": "What can an edge agent still do when the cloud link drops?",
+        "description": "A read-only conveyor monitor, NVIDIA Jetson versus AMD Ryzen AI Max, and a budget for alerts that have to wait.",
+        "url": "https://nagarjun.beehiiv.com/p/what-can-an-edge-agent-still-do-when-the-cloud-link-drops",
+        "llms": "what a read-only edge agent can still do when its cloud connection drops.",
+        "twin": "what an edge agent can still do when the cloud link drops"
+      },
+      {
+        "label": "Reference Architecture",
+        "title": "A Reference Architecture for Production AI Agents",
+        "description": "The eight layers in one end-to-end blueprint, with a release checklist mapped to the six AWS Well-Architected pillars.",
+        "url": "https://nagarjun.beehiiv.com/p/a-reference-architecture-for-production-ai-agents",
+        "llms": "an eight-layer production blueprint and a release checklist mapped to the six AWS Well-Architected pillars.",
+        "twin": "an end-to-end production blueprint and release checklist"
       }
     ]
   },
